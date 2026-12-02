@@ -1,0 +1,72 @@
+const T = (en, zh, ms) => ({ en, zh, ms });
+
+export default {
+  n: 6,
+  objectives: [
+    T('Describe the benefits trees bring to landscapes and the environment.', '描述树木为景观与环境带来的效益。', 'Menghuraikan faedah pokok kepada landskap dan alam sekitar.'),
+    T('List the site characteristics to check before choosing a tree.', '列出选树前要检查的场地条件。', 'Menyenaraikan ciri tapak yang perlu disemak sebelum memilih pokok.'),
+    T('Explain the tree characteristics to weigh, and how to pick quality nursery stock.', '说明需权衡的树木特性，以及如何挑选优质苗木。', 'Menerangkan ciri pokok yang perlu ditimbang, dan cara memilih stok semaian berkualiti.'),
+  ],
+  sections: [
+    { id: 'match', h: T('Matching tree and site', '适地适树', 'Memadankan pokok dan tapak'), b: [
+      ['p', T('Trees are the largest, longest-lived parts of the urban landscape and even bring psychological benefits such as less stress and faster hospital recovery. But a tree poorly matched to its site can become **more liability than asset**. Choosing the right tree for the site is one of the most important decisions for long-term benefit.',
+        '树木是城市景观中体积最大、寿命最长的组成部分，甚至能带来减压、加快病人康复等心理效益。但与场地不匹配的树可能**弊大于利**。为场地选对树，是确保长期效益最重要的决定之一。',
+        'Pokok ialah komponen landskap bandar yang terbesar dan paling lama hidup, malah memberi faedah psikologi seperti kurang tekanan dan pemulihan hospital lebih cepat. Tetapi pokok yang tidak sepadan dengan tapaknya boleh menjadi **lebih liabiliti daripada aset**. Memilih pokok yang betul untuk tapak ialah keputusan paling penting untuk faedah jangka panjang.'), [83]],
+      ['list', [
+        T('**Space:** many trees exceed 100 ft (30 m) when conditions allow, many grow wider than tall, and roots reach well beyond the branches. Know the mature spread to keep trees off roofs and out of sight lines.', '**空间**：条件允许时许多树可超过 100 英尺（30 米），许多树长得比高还宽，根系更远超树冠。了解成熟冠幅，才能避免碰到屋顶或挡住视线。', '**Ruang:** banyak pokok melebihi 100 kaki (30 m) jika keadaan membenarkan, banyak tumbuh lebih lebar daripada tinggi, dan akar menjangkau jauh melepasi dahan. Ketahui lebar matang supaya pokok tidak mengganggu bumbung dan garis penglihatan.'),
+        T('**Climate and microclimate:** buildings, pavement and topography change light, heat and wind at the site.', '**气候与微气候**：建筑、铺面和地形会改变场地的光照、热量和风。', '**Iklim dan mikroiklim:** bangunan, turapan dan topografi mengubah cahaya, haba dan angin di tapak.'),
+        T('**Light:** deep shade kills some species; reflected light and heat stress others.', '**光照**：浓荫会让某些树种死亡；反射光和热则会胁迫另一些树种。', '**Cahaya:** teduhan tebal membunuh sesetengah spesies; cahaya dan haba pantulan menekan yang lain.'),
+        T('**Soil:** water-holding capacity and drainage, compaction, pH, and contaminants such as road salt or herbicides.', '**土壤**：保水力与排水、压实、pH，以及道路盐、除草剂等污染物。', '**Tanah:** keupayaan menakung air dan saliran, pemadatan, pH, dan bahan cemar seperti garam jalan atau racun rumpai.'),
+        T('**Utilities and structures:** overhead and underground utilities, buildings, future development plans, the tree’s intended function and the maintenance available.', '**公共设施与构筑物**：架空与地下管线、建筑、未来开发计划、树的预定功能以及可提供的养护。', '**Utiliti dan struktur:** utiliti atas dan bawah tanah, bangunan, rancangan pembangunan, fungsi pokok dan penyelenggaraan yang tersedia.'),
+      ], [84, 85, 86]],
+      ['fig', 'select'],
+    ] },
+    { id: 'traits', h: T('Tree characteristics', '树木特性', 'Ciri pokok'), b: [
+      ['p', T('Water is especially important in the first two growing seasons after planting. Avoid plants that will need heavy maintenance (pruning, pest control, irrigation, fruit clean-up). **Fast-growing trees** tolerate poor soils and neglect but usually do not live as long as moderate growers.',
+        '种植后的头两个生长季，水分尤其重要。避免选择需要大量养护（修剪、病虫害防治、灌溉、清理落果）的植物。**速生树**耐瘠薄和疏于照顾，但寿命通常比中速生长的树短。',
+        'Air sangat penting dalam dua musim tumbesaran pertama selepas penanaman. Elakkan tumbuhan yang memerlukan penyelenggaraan berat (cantasan, kawalan perosak, pengairan, pembersihan buah). **Pokok cepat tumbuh** tahan tanah lemah dan pengabaian tetapi biasanya tidak hidup selama pokok yang tumbuh sederhana.'), [88]],
+      ['p', T('**Hardiness zone** maps show the coldest zone where a plant thrives (or a range, e.g., zones 5–8); heat can also stress plants. Stress weakens a tree against pests, so choose one that will not be stressed on the site. Natives usually grow well in their range; some introduced species thrive, others become pests or fall to pests with no natural enemies. Urban sites rarely mimic any native condition, so pick from lists of plants that grow on sites like yours (e.g., low-oxygen tolerant trees for compacted soil).',
+        '**耐寒区**地图标出植物能良好生长的最冷区域（或区间，如 5–8 区）；高温也会造成胁迫。胁迫会削弱树对病虫害的抵抗力，所以要选在该场地不会受胁迫的树。乡土树种在原生范围内通常长得好；有些引进树种生长良好，有些则成为入侵种，或因缺乏天敌而被害虫毁掉。城市场地很少与任何原生环境相同，因此要从适合类似场地的植物名单中挑选（例如压实土壤就选耐低氧的树）。',
+        'Peta **zon ketahanan** menunjukkan zon paling sejuk tempat tumbuhan subur (atau julat, cth. zon 5–8); haba juga boleh menekan tumbuhan. Tekanan melemahkan pokok terhadap perosak, jadi pilih pokok yang tidak tertekan di tapak itu. Spesies asli biasanya tumbuh baik dalam julatnya; sesetengah spesies diperkenalkan berjaya, yang lain menjadi perosak atau musnah oleh perosak tanpa musuh semula jadi. Tapak bandar jarang menyerupai keadaan asli, jadi pilih daripada senarai tumbuhan yang tumbuh di tapak serupa (cth. pokok tahan oksigen rendah untuk tanah padat).'), [88, 89]],
+    ] },
+    { id: 'nursery', h: T('Selecting trees at the nursery', '在苗圃挑选苗木', 'Memilih pokok di tapak semaian'), b: [
+      ['p', T('Start with a healthy plant: picking the individual tree can matter as much as picking the species. A good young tree has:',
+        '从健康的植株开始：挑选单株的重要性不亚于挑选树种。一棵好的幼树应该：',
+        'Mulakan dengan tumbuhan sihat: memilih pokok individu sama penting dengan memilih spesies. Pokok muda yang baik mempunyai:'), [89, 90]],
+      ['list', [
+        T('a **single central leader** and good radial distribution of branches', '**单一中央领导枝**，枝条分布匀称', '**satu pucuk utama** dan taburan dahan yang baik'),
+        T('scaffold branches **free of included bark** and preferably **less than half the diameter** of the trunk', '主枝**没有内夹树皮**，最好**小于树干直径的一半**', 'dahan perancah **bebas kulit terselit** dan sebaiknya **kurang separuh diameter** batang'),
+        T('foliage spread evenly over the **upper two-thirds**, not bunched at the top', '叶片均匀分布在**上部三分之二**，而不是集中在顶端', 'daun tersebar sekata pada **dua pertiga atas**, bukan bertumpu di puncak'),
+        T('**no trunk injuries**', '**树干没有伤口**', '**tiada kecederaan batang**'),
+        T('a **visible trunk flare** at or just below the surface, free of circling or kinked roots (remove soil at the root collar to check); a firm, moist root ball', '**可见的根颈扩展部**位于地面或略低处，没有盘绕或扭结的根（可挖开根颈周围的土检查）；土球结实、湿润', '**pangkal akar yang kelihatan** pada atau sedikit di bawah permukaan, bebas akar melingkar atau terlipat (buang tanah di kolar akar untuk menyemak); bola akar yang padat dan lembap'),
+      ], [90]],
+    ] },
+  ],
+  terms: [
+    [T('Microclimate', '微气候', 'Mikroiklim'), T('Local climate of a site, shaped by buildings, pavement and topography.', '受建筑、铺面和地形影响的场地局部气候。', 'Iklim setempat sesuatu tapak, dibentuk oleh bangunan, turapan dan topografi.'), [85]],
+    [T('Hardiness zone', '耐寒区', 'Zon ketahanan'), T('Map zone based on winter cold; plants are rated by the zones they tolerate.', '以冬季低温划分的地图分区；植物按可耐受的分区评级。', 'Zon peta berdasarkan kesejukan musim sejuk; tumbuhan dinilai mengikut zon yang ditahan.'), [88]],
+    [T('Native species', '乡土树种', 'Spesies asli'), T('Species growing in its natural range.', '在其自然分布范围内生长的树种。', 'Spesies yang tumbuh dalam julat semula jadinya.'), [89]],
+    [T('Naturalized species', '归化种', 'Spesies ternaturalisasi'), T('Introduced species that reproduces and thrives in its new setting.', '在新环境中能自行繁殖并生长良好的引进种。', 'Spesies diperkenalkan yang membiak dan subur di persekitaran baharu.'), [89]],
+    [T('Central leader', '中央领导枝', 'Pucuk utama'), T('The single dominant, most vertical stem of a young tree.', '幼树上唯一占优势、最直立的主干。', 'Batang tunggal yang dominan dan paling tegak pada pokok muda.'), [90]],
+    [T('Scaffold branch', '主枝', 'Dahan perancah'), T('A large, permanent branch forming the main structure.', '构成主要骨架的大型永久枝条。', 'Dahan besar dan kekal yang membentuk struktur utama.'), [90]],
+    [T('Trunk (root) flare', '根颈扩展部', 'Pangkal akar'), T('Where the trunk widens into the roots; should be visible at or just below grade.', '树干向根部扩展变宽处，应位于地面或略低处可见。', 'Tempat batang melebar menjadi akar; patut kelihatan pada atau sedikit di bawah paras tanah.'), [90]],
+    [T('Circling root', '盘绕根', 'Akar melingkar'), T('Root growing around the trunk or root ball; can girdle the tree later.', '绕着树干或土球生长的根，日后可能环勒树干。', 'Akar yang tumbuh mengelilingi batang atau bola akar; boleh menjerut pokok kemudian.'), [90]],
+  ],
+  quiz: [
+    [T('The first important part of tree selection is', '选树最重要的第一步是', 'Bahagian penting pertama pemilihan pokok ialah'),
+      [T('matching the tree with the site', '让树与场地匹配', 'memadankan pokok dengan tapak'), T('choosing the cheapest tree', '选最便宜的树', 'memilih pokok paling murah'), T('choosing the fastest-growing tree', '选长得最快的树', 'memilih pokok paling cepat tumbuh'), T('choosing the largest nursery tree', '选苗圃里最大的树', 'memilih pokok semaian paling besar')], 0,
+      T('A tree that fits its site lives longer and costs less to maintain.', '与场地匹配的树寿命更长、养护成本更低。', 'Pokok yang sesuai dengan tapak hidup lebih lama dan kos penyelenggaraan lebih rendah.'), [83]],
+    [T('Fast-growing trees typically', '速生树通常', 'Pokok cepat tumbuh biasanya'),
+      [T('tolerate poor soils but are shorter-lived', '耐瘠薄但寿命较短', 'tahan tanah lemah tetapi hayat lebih pendek'), T('live longer than slow growers', '比慢生树长寿', 'hidup lebih lama daripada pokok lambat tumbuh'), T('never need pruning', '从不需要修剪', 'tidak pernah perlu dicantas'), T('only grow in shade', '只能在阴处生长', 'hanya tumbuh di tempat teduh')], 0,
+      T('Moderate growers usually outlive fast growers.', '中速生长的树通常比速生树长寿。', 'Pokok tumbuh sederhana biasanya hidup lebih lama.'), [88]],
+    [T('Scaffold branches on a quality nursery tree should preferably be', '优质苗木的主枝最好', 'Dahan perancah pada pokok semaian berkualiti sebaiknya'),
+      [T('less than half the trunk diameter', '小于树干直径的一半', 'kurang separuh diameter batang'), T('equal to the trunk diameter', '与树干直径相同', 'sama dengan diameter batang'), T('clustered at one height', '集中在同一高度', 'berkelompok pada satu ketinggian'), T('full of included bark', '充满内夹树皮', 'penuh kulit terselit')], 0,
+      T('Smaller branches form stronger attachments.', '较小的枝条形成更牢固的连接。', 'Dahan lebih kecil membentuk lekatan lebih kuat.'), [90]],
+    [T('Where should the trunk flare be on a nursery tree?', '苗木的根颈扩展部应在哪里？', 'Di manakah pangkal akar pada pokok semaian?'),
+      [T('Visible at or just below the soil surface', '在地面或略低处可见', 'Kelihatan pada atau sedikit di bawah permukaan tanah'), T('Buried 6 in deep', '埋在 6 英寸深处', 'Tertanam 6 in dalam'), T('It does not matter', '无所谓', 'Tidak penting'), T('Hidden by burlap', '被麻布包住', 'Tersembunyi oleh guni')], 0,
+      T('Soil may need removing at the collar to check for circling roots.', '可能要挖开根颈周围的土，检查是否有盘绕根。', 'Tanah mungkin perlu dibuang di kolar untuk menyemak akar melingkar.'), [90]],
+    [T('Foliage on a good young tree should be', '优质幼树的叶片应', 'Daun pada pokok muda yang baik patut'),
+      [T('evenly distributed on the upper two-thirds', '均匀分布在上部三分之二', 'tersebar sekata pada dua pertiga atas'), T('only at the very top', '只在最顶端', 'hanya di puncak'), T('only on the lower third', '只在下部三分之一', 'hanya pada sepertiga bawah'), T('absent at planting', '种植时没有叶', 'tiada semasa penanaman')], 0,
+      T('Foliage bunched at the top indicates poor structure or over-pruning.', '叶片集中在顶端表示结构不良或修剪过度。', 'Daun bertumpu di puncak menunjukkan struktur lemah atau cantasan berlebihan.'), [90]],
+  ],
+};

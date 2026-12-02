@@ -1,0 +1,77 @@
+const T = (en, zh, ms) => ({ en, zh, ms });
+
+/* Pages 133–136 and 142–149 were blank in the scan; notes citing them
+   follow the index and are flagged “verify”. */
+export default {
+  n: 9,
+  objectives: [
+    T('Explain when support systems are appropriate and what they cannot do.', '说明何时适合使用支撑系统，以及它的局限。', 'Menerangkan bila sistem sokongan sesuai dan hadnya.'),
+    T('Install static cables correctly: position, hardware, termination and tension.', '正确安装静态拉索：位置、五金、端接与张力。', 'Memasang kabel statik dengan betul: kedudukan, perkakasan, penamatan dan ketegangan.'),
+    T('Describe dynamic systems, bracing, guying, propping and lightning protection.', '描述动态系统、支撑杆、拉线、支柱与防雷系统。', 'Menghuraikan sistem dinamik, pendakap, tali sauh, tupang dan perlindungan kilat.'),
+  ],
+  sections: [
+    { id: 'static', h: T('Static cable systems', '静态拉索系统', 'Sistem kabel statik'), b: [
+      ['p', T('Support systems reduce the chance that a weak union or limb fails; they do not make a defective tree safe and must be inspected regularly. In the U.S. they follow ANSI A300 (Part 3).',
+        '支撑系统能降低薄弱枝干连接或枝条折断的机会，但不能让有缺陷的树变得安全，并且必须定期检查。在美国，支撑系统依循 ANSI A300（第 3 部分）。',
+        'Sistem sokongan mengurangkan peluang sambungan atau dahan lemah gagal; ia tidak menjadikan pokok cacat selamat dan mesti diperiksa secara berkala. Di A.S. ia mengikut ANSI A300 (Bahagian 3).'), [135, 147]],
+      ['key', T('Install the cable **at least two-thirds of the distance from the defective union to the ends of the limbs**. Once installed, it should be **just taut**: not slack and not too tight.', '拉索应安装在**从有缺陷的枝干连接处到枝端距离的至少三分之二处**。安装后应**刚好绷紧**：不松也不过紧。', 'Pasang kabel **sekurang-kurangnya dua pertiga jarak dari sambungan cacat ke hujung dahan**. Setelah dipasang, ia patut **cukup tegang**: tidak kendur dan tidak terlalu ketat.'), [138, 139]],
+      ['fig', 'cable'],
+      ['list', [
+        T('**Lags:** drill the pilot hole 1/16–1/8 in (1.6–3.2 mm) smaller than the lag; do not use lags in limbs over 8–10 in (20–25 cm) or where the full thread cannot seat. Use an eye bolt or through-bolt instead.', '**方头螺钉**：导孔比螺钉小 1/16–1/8 英寸（1.6–3.2 毫米）；直径超过 8–10 英寸（20–25 厘米）的枝条，或螺纹无法全部旋入时，不要用方头螺钉，改用吊环螺栓或贯穿螺栓。', '**Skru lag:** gerudi lubang panduan 1/16–1/8 in (1.6–3.2 mm) lebih kecil daripada lag; jangan guna lag pada dahan melebihi 8–10 in (20–25 cm) atau jika bebenang tidak dapat masuk sepenuhnya. Guna bolt mata atau bolt tembus.'),
+        T('Install hardware **in a direct line with the pull** of the cable; use a ship-auger bit in green wood.', '五金要**与拉索受力方向成一直线**安装；在湿木中使用船用螺旋钻头。', 'Pasang perkakasan **sejajar dengan tarikan** kabel; guna mata gerudi auger kapal dalam kayu basah.'),
+        T('**EHS** (extra-high-strength) cable is too stiff to splice: terminate it with **dead-end grips** and a **thimble**. Always use a correctly sized thimble in any cable eye.', '**EHS**（超高强度）钢索太硬无法编结：要用**预绞式终端**和**套环**端接。任何钢索环眼都必须使用尺寸正确的套环。', 'Kabel **EHS** (kekuatan sangat tinggi) terlalu keras untuk disambat: tamatkan dengan **genggaman hujung mati** dan **sarung tali**. Sentiasa guna sarung tali bersaiz betul pada mata kabel.'),
+        T('Use the same metal throughout to avoid corrosion; one cable per anchor; cables must not rub wood or each other.', '全系统使用同种金属以免腐蚀；每个锚点只接一条拉索；拉索不可摩擦木材或彼此。', 'Guna logam yang sama untuk mengelakkan kakisan; satu kabel setiap sauh; kabel tidak boleh bergesel dengan kayu atau sesama sendiri.'),
+        T('With several cables on one limb, space hardware at least one limb diameter apart (or 12 in / 30 cm, whichever is less) and never in line along the limb.', '同一枝条上有多条拉索时，五金间距至少一个枝条直径（或 12 英寸／30 厘米，取较小者），且不可沿枝条纵向排成一线。', 'Dengan beberapa kabel pada satu dahan, jarakkan perkakasan sekurang-kurangnya satu diameter dahan (atau 12 in / 30 cm, yang mana lebih kecil) dan jangan sebaris memanjang dahan.'),
+        T('Do not anchor in decayed wood where sound wood is less than 30% of the diameter; consider removing the limb or tree.', '健全木材少于直径 30% 的腐朽部位不要安装锚点；应考虑移除该枝或整棵树。', 'Jangan pasang sauh dalam kayu reput jika kayu sihat kurang 30% diameter; pertimbangkan membuang dahan atau pokok.'),
+      ], [137, 138, 139, 140]],
+      ['p', T('Configurations include the **direct** (simple) cable between two limbs, triangles, and the **hub-and-spoke**, which connects several leaders but is the most complex to install.',
+        '配置方式包括两枝之间的**直接（简单）**拉索、三角形拉索，以及能连接多个主干、但安装最复杂的**轮毂辐条式**。',
+        'Konfigurasi termasuk kabel **langsung** (ringkas) antara dua dahan, segi tiga, dan **hab-dan-jejari**, yang menghubungkan beberapa pucuk tetapi paling rumit dipasang.'), [139, 140]],
+    ] },
+    { id: 'other', h: T('Dynamic systems, bracing, guying, propping', '动态系统、支撑杆、拉线与支柱', 'Sistem dinamik, pendakap, tali sauh, tupang'), b: [
+      ['p', T('**Dynamic** (synthetic-rope) systems allow more sway and are widely used in Europe; install them by the manufacturer’s instructions and adjust them to avoid girdling. Hybrid systems combine rigid anchors with shock-absorbing rope. **Bracing** with threaded rods is usually combined with cabling, not used instead of it.',
+        '**动态**（合成绳）系统允许树更多摆动，在欧洲广泛使用；要按制造商说明安装，并调整以免环勒。混合系统把刚性锚点与缓冲绳结合起来。用螺纹杆**支撑**通常与拉索合用，而不是取代拉索。',
+        'Sistem **dinamik** (tali sintetik) membenarkan lebih banyak goyangan dan digunakan meluas di Eropah; pasang mengikut arahan pengilang dan laraskan untuk mengelakkan jerutan. Sistem hibrid menggabungkan sauh tegar dengan tali penyerap hentakan. **Pendakap** dengan rod berulir biasanya digabung dengan kabel, bukan menggantikannya.'), [141]],
+      ['p', T('**Guying** anchors a tree to the ground to reduce lean or movement; **propping** supports a limb or trunk from below. Every support system needs scheduled **inspection and maintenance**.',
+        '**拉线**把树固定在地面锚点上，以减少倾斜或摆动；**支柱**从下方撑住枝条或树干。所有支撑系统都需要定期**检查与维护**。',
+        '**Tali sauh** menambat pokok ke tanah untuk mengurangkan condong atau pergerakan; **tupang** menyokong dahan atau batang dari bawah. Setiap sistem sokongan memerlukan **pemeriksaan dan penyelenggaraan** berjadual.'), [142, 143]],
+    ] },
+    { id: 'lightning', h: T('Lightning protection', '防雷系统', 'Perlindungan kilat'), b: [
+      ['p', T('Lightning can kill a tree or leave hidden internal damage; if the cambium is killed the tree may not leaf out the next spring. Candidates for protection include valuable or historic trees and tall trees near buildings or in open areas where people gather. A system runs a conductor from the top of the tree down the trunk to grounding in the soil, installed to standards such as ANSI A300 (Part 4), and must be inspected and maintained.',
+        '雷击可能杀死树木或造成看不见的内部损伤；若形成层被杀死，树可能来年春天不再发叶。需要防雷的对象包括珍贵或具历史价值的树，以及靠近建筑或位于人群聚集空旷处的高树。防雷系统用导体从树顶沿树干向下连接到土中的接地装置，须依 ANSI A300（第 4 部分）等标准安装，并定期检查维护。',
+        'Kilat boleh membunuh pokok atau meninggalkan kerosakan dalaman tersembunyi; jika kambium mati, pokok mungkin tidak berdaun musim bunga berikutnya. Calon perlindungan termasuk pokok bernilai atau bersejarah dan pokok tinggi berhampiran bangunan atau di kawasan terbuka tempat orang berkumpul. Sistem menyalurkan konduktor dari puncak pokok ke bawah batang ke pembumian dalam tanah, dipasang mengikut piawaian seperti ANSI A300 (Bahagian 4), dan mesti diperiksa serta diselenggara.'), [144, 145, 146, 162]],
+    ] },
+  ],
+  terms: [
+    [T('Cabling', '拉索加固', 'Pengabelan'), T('Installing cables between limbs to limit movement and reduce failure risk.', '在枝条之间安装拉索以限制摆动、降低折断风险。', 'Memasang kabel antara dahan untuk menghadkan pergerakan dan mengurangkan risiko kegagalan.'), [135]],
+    [T('EHS cable', 'EHS 钢索', 'Kabel EHS'), T('Extra-high-strength 7-strand steel cable; terminated with dead-end grips.', '超高强度 7 股钢索；用预绞式终端端接。', 'Kabel keluli 7 lembar berkekuatan sangat tinggi; ditamatkan dengan genggaman hujung mati.'), [137]],
+    [T('Dead-end grip', '预绞式终端', 'Genggaman hujung mati'), T('Manufactured spiral wrap that terminates EHS cable.', '工厂制造、用于端接 EHS 钢索的螺旋缠绕件。', 'Balutan lingkaran buatan kilang yang menamatkan kabel EHS.'), [137]],
+    [T('Thimble', '套环', 'Sarung tali'), T('Grooved metal piece that protects a cable eye from a tight bend.', '保护钢索环眼、防止弯折过紧的金属槽件。', 'Kepingan logam beralur yang melindungi mata kabel daripada lenturan tajam.'), [139]],
+    [T('Lag', '方头螺钉', 'Skru lag'), T('Threaded anchor screwed into a limb; not for limbs over 8–10 in.', '旋入枝条的螺纹锚件；不用于超过 8–10 英寸的枝条。', 'Sauh berulir yang diskru ke dahan; bukan untuk dahan melebihi 8–10 in.'), [137]],
+    [T('Hub-and-spoke', '轮毂辐条式', 'Hab-dan-jejari'), T('Cable configuration joining several leaders to a central ring.', '把多根主干连到中央环的拉索配置。', 'Konfigurasi kabel yang menyambungkan beberapa pucuk ke cincin tengah.'), [140]],
+    [T('Dynamic support system', '动态支撑系统', 'Sistem sokongan dinamik'), T('Synthetic-rope system that allows more sway than steel.', '比钢索允许更多摆动的合成绳系统。', 'Sistem tali sintetik yang membenarkan lebih banyak goyangan berbanding keluli.'), [141]],
+    [T('Bracing', '支撑杆', 'Pendakap'), T('Threaded rods through weak unions or splits, usually with cabling.', '穿过薄弱连接或裂缝的螺纹杆，通常与拉索合用。', 'Rod berulir melalui sambungan lemah atau rekahan, biasanya dengan kabel.'), [141, 142]],
+    [T('Guying', '拉线', 'Tali sauh'), T('Anchoring a tree to the ground to limit lean or movement.', '把树固定在地面以限制倾斜或摆动。', 'Menambat pokok ke tanah untuk mengehadkan condong atau pergerakan.'), [142, 143]],
+    [T('Propping', '支柱', 'Tupang'), T('Supporting a limb or trunk from below.', '从下方支撑枝条或树干。', 'Menyokong dahan atau batang dari bawah.'), [143]],
+  ],
+  quiz: [
+    [T('Where should a cable be installed on two codominant stems?', '两根等势茎之间的拉索应装在哪里？', 'Di manakah kabel patut dipasang pada dua batang kodominan?'),
+      [T('At least two-thirds of the way from the union to the limb ends', '从连接处到枝端至少三分之二处', 'Sekurang-kurangnya dua pertiga jarak dari sambungan ke hujung dahan'), T('Just above the union', '刚好在连接处上方', 'Betul-betul di atas sambungan'), T('One-third of the way up', '三分之一高处', 'Satu pertiga ke atas'), T('At the very tips', '在最末梢', 'Di hujung paling atas')], 0,
+      T('Higher placement gives more leverage to limit movement.', '安装得越高，限制摆动的杠杆作用越大。', 'Kedudukan lebih tinggi memberi lebih banyak tuasan untuk menghadkan pergerakan.'), [138]],
+    [T('After installation a static cable should be', '静态拉索安装后应该', 'Selepas dipasang, kabel statik patut'),
+      [T('just taut', '刚好绷紧', 'cukup tegang'), T('very slack', '很松', 'sangat kendur'), T('as tight as possible', '越紧越好', 'seketat mungkin'), T('cut loose in winter', '冬天剪松', 'dilonggarkan pada musim sejuk')], 0,
+      T('Not slack and not too tight.', '不松也不过紧。', 'Tidak kendur dan tidak terlalu ketat.'), [139]],
+    [T('Lag hardware should not be used in limbs larger than about', '方头螺钉不应用于直径超过约多少的枝条？', 'Perkakasan lag tidak patut digunakan pada dahan lebih besar daripada kira-kira'),
+      [T('8–10 in (20–25 cm)', '8–10 英寸（20–25 厘米）', '8–10 in (20–25 cm)'), T('2 in (5 cm)', '2 英寸（5 厘米）', '2 in (5 cm)'), T('20 in (50 cm)', '20 英寸（50 厘米）', '20 in (50 cm)'), T('There is no limit', '没有限制', 'Tiada had')], 0,
+      T('Larger limbs need eye bolts or other through-hardware.', '较粗的枝条需用吊环螺栓等贯穿式五金。', 'Dahan lebih besar memerlukan bolt mata atau perkakasan tembus lain.'), [137]],
+    [T('EHS cable is terminated with', 'EHS 钢索用什么端接？', 'Kabel EHS ditamatkan dengan'),
+      [T('dead-end grips and a thimble', '预绞式终端加套环', 'genggaman hujung mati dan sarung tali'), T('an eye splice', '编结环眼', 'sambat mata'), T('a square knot', '平结', 'simpulan empat segi'), T('duct tape', '胶带', 'pita pelekat')], 0,
+      T('EHS is not malleable enough to splice.', 'EHS 不够柔软，无法编结。', 'EHS tidak cukup lentur untuk disambat.'), [137, 139]],
+    [T('Anchors should not be installed where sound wood is less than', '健全木材少于多少时不应安装锚点？', 'Sauh tidak patut dipasang jika kayu sihat kurang daripada'),
+      [T('30% of the diameter', '直径的 30%', '30% diameter'), T('90% of the diameter', '直径的 90%', '90% diameter'), T('5% of the diameter', '直径的 5%', '5% diameter'), T('the bark thickness', '树皮厚度', 'ketebalan kulit')], 0,
+      T('Consider removing the limb or the tree instead.', '应考虑移除该枝或整棵树。', 'Pertimbangkan membuang dahan atau pokok.'), [140]],
+    [T('Bracing rods are usually', '支撑杆通常', 'Rod pendakap biasanya'),
+      [T('used together with cabling', '与拉索一起使用', 'digunakan bersama kabel'), T('a substitute for cabling', '取代拉索', 'pengganti kabel'), T('placed outside the tree', '装在树外', 'diletakkan di luar pokok'), T('made of rope', '用绳子做的', 'diperbuat daripada tali')], 0,
+      T('Rods add rigidity at the union; cables limit limb movement above.', '支撑杆增强连接处的刚性；拉索限制上方枝条摆动。', 'Rod menambah ketegaran di sambungan; kabel menghadkan pergerakan dahan di atas.'), [141]],
+  ],
+};

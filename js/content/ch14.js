@@ -1,0 +1,76 @@
+const T = (en, zh, ms) => ({ en, zh, ms });
+
+export default {
+  n: 14,
+  objectives: [
+    T('Describe the environmental, economic, aesthetic and social benefits and the costs of urban trees.', '描述城市树木的环境、经济、美学与社会效益以及成本。', 'Menghuraikan faedah alam sekitar, ekonomi, estetik dan sosial serta kos pokok bandar.'),
+    T('Explain tree valuation, inventories and planning.', '说明树木估价、清查与规划。', 'Menerangkan penilaian pokok, inventori dan perancangan.'),
+    T('Describe ordinances, standards, species diversity and urban forest management.', '描述法规、标准、树种多样性与城市森林管理。', 'Menghuraikan ordinan, piawaian, kepelbagaian spesies dan pengurusan hutan bandar.'),
+  ],
+  sections: [
+    { id: 'benefits', h: T('Benefits and costs', '效益与成本', 'Faedah dan kos'), b: [
+      ['p', T('**Urban forestry** is the management of naturally occurring and planted trees and associated plants in urban areas. Urban foresters work with planners, engineers, public works, agencies and the public; almost every arborist touches urban forestry in some way.',
+        '**城市林业**是对城市地区自然生长与人工种植的树木及相关植物的管理。城市林业工作者要与规划师、工程师、公共工程部门、政府机关和公众合作；几乎每位树艺师的工作都会涉及城市林业。',
+        '**Perhutanan bandar** ialah pengurusan pokok yang tumbuh secara semula jadi dan ditanam serta tumbuhan berkaitan di kawasan bandar. Ahli perhutanan bandar bekerja dengan perancang, jurutera, kerja awam, agensi dan orang awam; hampir setiap arboris terlibat dalam perhutanan bandar.'), [233]],
+      ['list', [
+        T('**Environmental:** trees store carbon (**carbon sequestration**), intercept rainfall and reduce stormwater runoff, collect particulate pollutants, and shade paving and cars.', '**环境**：树木储存碳（**碳汇**）、截留雨水并减少暴雨径流、吸附颗粒污染物，并为路面和车辆遮荫。', '**Alam sekitar:** pokok menyimpan karbon (**penyerapan karbon**), memintas hujan dan mengurangkan air larian ribut, mengumpul bahan cemar zarah, dan meneduhkan turapan serta kereta.'),
+        T('**Energy:** shade and wind reduction cut energy use; large deciduous trees on the **south and west** of buildings usually save the most cooling.', '**能源**：遮荫和挡风减少能源消耗；在建筑**南面和西面**的大型落叶树通常最能节省制冷能耗。', '**Tenaga:** teduhan dan pengurangan angin menjimatkan tenaga; pokok luruh besar di sebelah **selatan dan barat** bangunan biasanya paling menjimatkan penyejukan.'),
+        T('**Economic and social:** properties with trees usually command higher values; trees bring psychological benefits and appear in therapeutic gardens.', '**经济与社会**：有树的物业通常价值更高；树木带来心理效益，也是疗愈花园的重要元素。', '**Ekonomi dan sosial:** hartanah dengan pokok biasanya bernilai lebih tinggi; pokok memberi faedah psikologi dan digunakan dalam taman terapi.'),
+        T('**Costs:** irrigation, pruning, plant health care, debris clean-up and risk management, varying with size, species and location.', '**成本**：灌溉、修剪、植物健康管理、清理落物与风险管理，因树的大小、种类和位置而异。', '**Kos:** pengairan, cantasan, penjagaan kesihatan tumbuhan, pembersihan sisa dan pengurusan risiko, berbeza mengikut saiz, spesies dan lokasi.'),
+      ], [234, 235, 236]],
+    ] },
+    { id: 'value', h: T('Valuation, planning and inventories', '估价、规划与清查', 'Penilaian, perancangan dan inventori'), b: [
+      ['p', T('Tools such as the USDA Forest Service’s **i-Tree** estimate the benefits and costs of tree populations. For individual trees, a widely used appraisal method in North America is the **CTLA** methodology (Council of Tree and Landscape Appraisers), which includes the **trunk formula method**. Urban foresters should communicate needs and benefits in quantitative terms.',
+        '美国林务局的 **i-Tree** 等工具能估算树木群体的效益与成本。对单株树的估价，北美广泛使用 **CTLA** 方法（树木与景观估价师理事会），其中包括**树干公式法**。城市林业工作者应以量化的方式说明树木的需求与效益。',
+        'Alat seperti **i-Tree** Perkhidmatan Hutan USDA menganggar faedah dan kos populasi pokok. Untuk pokok individu, kaedah penilaian yang meluas di Amerika Utara ialah metodologi **CTLA** (Majlis Penilai Pokok dan Landskap), termasuk **kaedah formula batang**. Ahli perhutanan bandar patut menyampaikan keperluan dan faedah secara kuantitatif.'), [237]],
+      ['p', T('A sustainable urban forest needs trees of various ages at all times. A **tree inventory** records the location, characteristics and condition of trees over a defined area; most now use **GPS** and a database. Random sampling can estimate a population. A **risk management plan** should include a policy statement, standard of care, acceptable risk, inspection frequency and methods, record keeping and funding.',
+        '可持续的城市森林随时都需要各种年龄的树。**树木清查**记录一定区域内树木的位置、特征与状况；现在多使用 **GPS** 和数据库。随机抽样可用来估计整体族群。**风险管理计划**应包括政策声明、注意标准、可接受风险、巡查频率与方法、记录保存和经费来源。',
+        'Hutan bandar yang mampan memerlukan pokok pelbagai umur pada setiap masa. **Inventori pokok** merekod lokasi, ciri dan keadaan pokok dalam kawasan tertentu; kebanyakannya kini menggunakan **GPS** dan pangkalan data. Persampelan rawak boleh menganggar populasi. **Pelan pengurusan risiko** patut merangkumi kenyataan dasar, standard penjagaan, risiko boleh diterima, kekerapan dan kaedah pemeriksaan, simpanan rekod dan pembiayaan.'), [238, 239]],
+    ] },
+    { id: 'policy', h: T('Ordinances and standards', '法规与标准', 'Ordinan dan piawaian'), b: [
+      ['p', T('A **tree ordinance** should give the municipal arborist authority to review and approve tree-related permits. A **Tree Preservation Order (TPO)** applies only to specified trees: a single tree, a group, an area or a woodland. Standards may be recognized in court even without legislative authority. In the U.S., the **ANSI A300** standards are designed as a tool for writing specifications, but specifications must be far more detailed than “comply with A300”, and should cover in-house work too.',
+        '**树木法规**应授权市政树艺师审核与批准与树木相关的许可。**树木保护令（TPO）**只适用于指定的树：单株、一组、一个区域或一片林地。即使没有立法授权，标准仍可能在法庭上被认可。在美国，**ANSI A300** 标准是撰写规范的工具，但规范必须远比「符合 A300」详细，也应适用于机构内部作业。',
+        '**Ordinan pokok** patut memberi kuasa kepada arboris perbandaran untuk menyemak dan meluluskan permit berkaitan pokok. **Perintah Pemeliharaan Pokok (TPO)** hanya terpakai kepada pokok tertentu: sebatang, sekumpulan, satu kawasan atau hutan. Piawaian mungkin diiktiraf di mahkamah walaupun tanpa kuasa perundangan. Di A.S., piawaian **ANSI A300** direka sebagai alat menulis spesifikasi, tetapi spesifikasi mesti jauh lebih terperinci daripada “patuhi A300”, dan merangkumi kerja dalaman juga.'), [240, 241]],
+    ] },
+    { id: 'manage', h: T('Managing the urban forest', '城市森林管理', 'Mengurus hutan bandar'), b: [
+      ['key', T('**Species diversity** protects against catastrophic loss: the U.S. lost its elm-lined streets to Dutch elm disease, which spread through monocultures by root grafts. A common guideline is no more than **30% of one family, 20% of one genus and 10% of one species**.', '**树种多样性**能防止灾难性损失：美国曾因荷兰榆树病失去整排榆树行道树，病害通过根部嫁接在单一树种种植中蔓延。常用准则是：同一**科不超过 30%、同一属不超过 20%、同一种不超过 10%**。', '**Kepelbagaian spesies** melindungi daripada kehilangan besar: A.S. kehilangan jalan berbaris elm akibat penyakit elm Belanda, yang merebak melalui monokultur dengan cantuman akar. Garis panduan biasa ialah tidak lebih **30% satu famili, 20% satu genus dan 10% satu spesies**.'), [242]],
+      ['fig', 'forest'],
+      ['list', [
+        T('Larger cities often keep work in-house; smaller ones contract it, and some have no arborist at all.', '大城市常由内部团队执行工作，小城市多外包，有些甚至没有任何树艺师。', 'Bandar besar sering menjalankan kerja sendiri; bandar kecil mengupah kontraktor, dan sesetengahnya tiada arboris langsung.'),
+        T('Plan and budget for **infrastructure conflicts** such as roots in sewers and lifted sidewalks.', '要为**基础设施冲突**（如根系侵入下水道、顶起人行道）做规划与预算。', 'Rancang dan belanjawan untuk **konflik infrastruktur** seperti akar dalam pembetung dan kaki lima terangkat.'),
+        T('Wood waste is increasingly kept out of landfills; composting heat kills most pathogens and weed seeds.', '木材废料越来越少送往填埋场；堆肥产生的热会杀死大部分病原与杂草种子。', 'Sisa kayu semakin dijauhkan dari tapak pelupusan; haba pengkomposan membunuh kebanyakan patogen dan biji rumpai.'),
+        T('The urban forest is wildlife habitat; follow wildlife regulations and take a holistic approach instead of simply eradicating nuisance species.', '城市森林是野生动物的栖地；要遵守野生动物法规，采取整体思维，而不是一味清除扰人的物种。', 'Hutan bandar ialah habitat hidupan liar; patuhi peraturan hidupan liar dan ambil pendekatan holistik dan bukan sekadar membasmi spesies kacau ganggu.'),
+      ], [243, 244]],
+    ] },
+  ],
+  terms: [
+    [T('Urban forestry', '城市林业', 'Perhutanan bandar'), T('Management of trees and associated plants in urban areas.', '对城市地区树木与相关植物的管理。', 'Pengurusan pokok dan tumbuhan berkaitan di kawasan bandar.'), [233]],
+    [T('Carbon sequestration', '碳汇／碳封存', 'Penyerapan karbon'), T('Trees storing carbon from the atmosphere in their tissues.', '树木把大气中的碳储存在组织中。', 'Pokok menyimpan karbon dari atmosfera dalam tisunya.'), [234]],
+    [T('i-Tree', 'i-Tree', 'i-Tree'), T('USDA Forest Service software suite for tree benefits and management.', '美国林务局开发的树木效益与管理软件套件。', 'Suite perisian Perkhidmatan Hutan USDA untuk faedah dan pengurusan pokok.'), [237]],
+    [T('CTLA method', 'CTLA 估价法', 'Kaedah CTLA'), T('Tree appraisal method of the Council of Tree and Landscape Appraisers.', '树木与景观估价师理事会的树木估价方法。', 'Kaedah penilaian pokok Majlis Penilai Pokok dan Landskap.'), [237]],
+    [T('Tree inventory', '树木清查', 'Inventori pokok'), T('Record of location, characteristics and condition of trees in an area.', '一定区域内树木位置、特征与状况的记录。', 'Rekod lokasi, ciri dan keadaan pokok dalam sesuatu kawasan.'), [238]],
+    [T('Tree Preservation Order (TPO)', '树木保护令（TPO）', 'Perintah Pemeliharaan Pokok (TPO)'), T('Legal order protecting specified trees, groups or woodlands.', '保护指定单株、群组或林地的法定命令。', 'Perintah undang-undang yang melindungi pokok, kumpulan atau hutan tertentu.'), [240]],
+    [T('Specification', '规范', 'Spesifikasi'), T('Detailed written requirements for tree work.', '树木作业的详细书面要求。', 'Keperluan bertulis terperinci untuk kerja pokok.'), [240, 241]],
+    [T('Monoculture', '单一种植', 'Monokultur'), T('Planting dominated by one species, vulnerable to a single pest.', '由单一树种主导的种植，容易被一种病虫害摧毁。', 'Penanaman yang didominasi satu spesies, terdedah kepada satu perosak.'), [242]],
+  ],
+  quiz: [
+    [T('The common species-diversity guideline is no more than', '常用的树种多样性准则是不超过', 'Garis panduan kepelbagaian spesies biasa ialah tidak lebih'),
+      [T('30% family, 20% genus, 10% species', '科 30%、属 20%、种 10%', '30% famili, 20% genus, 10% spesies'), T('50% family, 30% genus, 20% species', '科 50%、属 30%、种 20%', '50% famili, 30% genus, 20% spesies'), T('10% family, 20% genus, 30% species', '科 10%、属 20%、种 30%', '10% famili, 20% genus, 30% spesies'), T('one species per street', '每条街一种', 'satu spesies setiap jalan')], 0,
+      T('Stricter guidelines can be used where climate allows.', '气候允许时可采用更严格的准则。', 'Garis panduan lebih ketat boleh digunakan jika iklim membenarkan.'), [242]],
+    [T('Which placement of large deciduous trees usually saves the most cooling energy?', '大型落叶树种在哪里通常最能节省制冷能耗？', 'Kedudukan pokok luruh besar manakah biasanya paling menjimatkan tenaga penyejukan?'),
+      [T('South and west sides of the building', '建筑物南面与西面', 'Sebelah selatan dan barat bangunan'), T('North side only', '只在北面', 'Sebelah utara sahaja'), T('Directly on the roof', '屋顶上', 'Terus di atas bumbung'), T('Far from any building', '远离任何建筑', 'Jauh dari mana-mana bangunan')], 0,
+      T('These sides get the most afternoon sun (Northern Hemisphere).', '这两面午后日照最多（北半球）。', 'Sisi ini mendapat paling banyak matahari petang (Hemisfera Utara).'), [235]],
+    [T('A tree inventory is', '树木清查是', 'Inventori pokok ialah'),
+      [T('a record of tree location, characteristics and condition', '树木位置、特征与状况的记录', 'rekod lokasi, ciri dan keadaan pokok'), T('a list of nurseries', '苗圃名单', 'senarai tapak semaian'), T('a pruning cut', '一种修剪切口', 'satu potongan cantasan'), T('a type of fertilizer', '一种肥料', 'sejenis baja')], 0,
+      T('Most modern inventories use GPS and a database.', '现代清查多使用 GPS 和数据库。', 'Kebanyakan inventori moden menggunakan GPS dan pangkalan data.'), [238]],
+    [T('The CTLA methodology is used to', 'CTLA 方法用于', 'Metodologi CTLA digunakan untuk'),
+      [T('appraise the value of trees', '评估树木价值', 'menilai nilai pokok'), T('measure soil pH', '测量土壤 pH', 'mengukur pH tanah'), T('rate chain saw safety', '评定链锯安全', 'menilai keselamatan gergaji rantai'), T('classify fungi', '分类真菌', 'mengelaskan kulat')], 0,
+      T('It is widely used in North America.', '在北美广泛使用。', 'Ia digunakan secara meluas di Amerika Utara.'), [237]],
+    [T('A Tree Preservation Order applies to', '树木保护令适用于', 'Perintah Pemeliharaan Pokok terpakai kepada'),
+      [T('the trees specified in the order', '令中指定的树', 'pokok yang dinyatakan dalam perintah'), T('every tree in the country', '全国所有树', 'setiap pokok di negara'), T('only fruit trees', '只有果树', 'hanya pokok buah'), T('only trees on public land', '只有公有地上的树', 'hanya pokok di tanah awam')], 0,
+      T('A single tree, a group, an area or a woodland can be specified.', '可以指定单株、一组、一个区域或一片林地。', 'Sebatang pokok, sekumpulan, kawasan atau hutan boleh dinyatakan.'), [240]],
+    [T('Why did Dutch elm disease devastate U.S. streets?', '为什么荷兰榆树病会重创美国的街道？', 'Mengapa penyakit elm Belanda memusnahkan jalan di A.S.?'),
+      [T('Elms were planted in monocultures where roots grafted', '榆树被大面积单一种植，根部相互嫁接', 'Elm ditanam secara monokultur di mana akar bercantum'), T('Elms were never pruned', '榆树从未修剪', 'Elm tidak pernah dicantas'), T('Fertilizer was over-applied', '施肥过量', 'Baja berlebihan'), T('Streets were too wide', '街道太宽', 'Jalan terlalu lebar')], 0,
+      T('A lesson in species diversity.', '这是关于树种多样性的教训。', 'Pengajaran tentang kepelbagaian spesies.'), [242]],
+  ],
+};

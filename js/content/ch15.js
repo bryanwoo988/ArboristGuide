@@ -1,0 +1,90 @@
+const T = (en, zh, ms) => ({ en, zh, ms });
+
+export default {
+  n: 15,
+  objectives: [
+    T('Identify the safety standards and regulations that apply to tree work.', '认识适用于树木作业的安全标准与法规。', 'Mengenal pasti piawaian dan peraturan keselamatan untuk kerja pokok.'),
+    T('Select PPE and set up safe work zones and communication.', '选择个人防护装备，建立安全作业区与沟通方式。', 'Memilih PPE dan menyediakan zon kerja serta komunikasi yang selamat.'),
+    T('Recognize electrical hazards and use chain saws, felling cuts and chippers safely.', '辨识电气危险，并安全使用链锯、伐木切口与碎枝机。', 'Mengenal bahaya elektrik dan menggunakan gergaji rantai, potongan tebangan dan pencincang dengan selamat.'),
+  ],
+  sections: [
+    { id: 'standards', h: T('Standards and PPE', '标准与个人防护装备', 'Piawaian dan PPE'), b: [
+      ['p', T('Safety must be built into every task. Learn the laws, regulations and standards where you work. In the U.S., OSHA rules apply (general industry standards in 29 CFR; line clearance under 1910.269; logging-type work under 1910.266), and **ANSI Z133** sets safety requirements for arboricultural operations. In standards, **“shall”** is a mandatory requirement and **“should”** is an advisory recommendation.',
+        '安全必须融入每一项工作。要了解工作所在地的法律、法规与标准。在美国适用 OSHA 规定（29 CFR 的一般工业标准；线路净空依 1910.269；伐木类作业依 1910.266），而 **ANSI Z133** 规定了树木作业的安全要求。在标准中，**「shall」**是强制要求，**「should」**是建议。',
+        'Keselamatan mesti dibina dalam setiap tugas. Ketahui undang-undang, peraturan dan piawaian di tempat anda bekerja. Di A.S., peraturan OSHA terpakai (piawaian industri am dalam 29 CFR; pembersihan talian di bawah 1910.269; kerja jenis pembalakan di bawah 1910.266), dan **ANSI Z133** menetapkan keperluan keselamatan operasi arborikultur. Dalam piawaian, **“shall”** ialah keperluan wajib dan **“should”** ialah syor nasihat.'), [251, 252, 268]],
+      ['list', [
+        T('**Head protection** for tree work; **eye protection** (a face shield is not a substitute for safety glasses).', '树木作业要有**头部防护**；要有**眼部防护**（面罩不能取代护目镜）。', '**Perlindungan kepala** untuk kerja pokok; **perlindungan mata** (pelindung muka bukan pengganti cermin mata keselamatan).'),
+        T('**Hearing protection** whenever operating chain saws and chippers; **leg protection** for chain saw work on the ground.', '操作链锯和碎枝机时一律佩戴**听力防护**；地面使用链锯须穿**腿部防护**。', '**Perlindungan pendengaran** setiap kali mengendalikan gergaji rantai dan pencincang; **perlindungan kaki** untuk kerja gergaji di tanah.'),
+        T('Sturdy work boots; gloves for sharpening and chipping, but **never gauntlet-type gloves while chipping**.', '坚固的工作靴；磨链与碎枝时戴手套，但**碎枝时绝不可戴长筒（护腕式）手套**。', 'But kerja yang kukuh; sarung tangan untuk mengasah dan mencincang, tetapi **jangan sekali-kali sarung tangan bergauntlet semasa mencincang**.'),
+      ], [253]],
+    ] },
+    { id: 'jobsite', h: T('Communication and the jobsite', '沟通与工地', 'Komunikasi dan tapak kerja'), b: [
+      ['list', [
+        T('The on-site supervisor forms and communicates the **work plan** so every assignment is clear.', '现场主管制定并传达**作业计划**，让每个人的分工都清楚。', 'Penyelia di tapak membentuk dan menyampaikan **pelan kerja** supaya setiap tugasan jelas.'),
+        T('Climbers and ground workers use a clear call and response: the climber calls **“Stand clear”** and waits for **“All clear”** before dropping anything.', '攀树员与地面人员要用清楚的呼应：攀树员喊**「Stand clear（让开）」**，听到**「All clear（已让开）」**后才能丢下任何东西。', 'Pemanjat dan pekerja darat menggunakan panggilan dan jawapan yang jelas: pemanjat memanggil **“Stand clear”** dan menunggu **“All clear”** sebelum menjatuhkan apa-apa.'),
+        T('Keep an approved, stocked **first-aid kit** on site; train workers on poisonous plants, stinging insects and animals.', '工地要备有合格、物品齐全的**急救箱**；训练员工认识有毒植物、螫人昆虫和动物。', 'Simpan **peti pertolongan cemas** yang diluluskan dan lengkap di tapak; latih pekerja tentang tumbuhan beracun, serangga penyengat dan haiwan.'),
+        T('Refuel only with the engine stopped; do not start equipment within **10 ft (3 m)** of the refueling spot; no smoking near fuel.', '只在引擎熄火时加油；不可在加油处 **10 英尺（3 米）** 内启动设备；燃料附近禁烟。', 'Isi minyak hanya ketika enjin dimatikan; jangan hidupkan peralatan dalam **10 kaki (3 m)** dari tempat mengisi; tiada merokok berhampiran bahan api.'),
+        T('Set up **traffic control** (cones, signs, barriers, flaggers, high-visibility vests) to secure the work zone.', '设置**交通管制**（锥筒、标志、路障、旗手、高可视背心）来封闭作业区。', 'Sediakan **kawalan lalu lintas** (kon, papan tanda, penghadang, pemegang bendera, jaket keterlihatan tinggi) untuk mengamankan zon kerja.'),
+      ], [254, 255]],
+    ] },
+    { id: 'electric', h: T('Electrical hazards', '电气危险', 'Bahaya elektrik'), b: [
+      ['safe', T('Inspect every site for electrical hazards before work. **All overhead and underground conductors, including communication wires and cables, must be treated as energized with potentially fatal voltages.** Only trained, qualified workers may work near conductors.', '每次作业前都要检查场地是否有电气危险。**所有架空与地下导体（包括通信线缆）都必须视为带有可能致命的电压。**只有受过训练的合格人员才能在导线附近作业。', 'Periksa setiap tapak untuk bahaya elektrik sebelum bekerja. **Semua konduktor atas dan bawah tanah, termasuk wayar dan kabel komunikasi, mesti dianggap bertenaga dengan voltan yang boleh membawa maut.** Hanya pekerja terlatih dan layak boleh bekerja berhampiran konduktor.'), [255]],
+      ['list', [
+        T('**Direct contact:** any part of the body touches an energized conductor. **Indirect contact:** the body touches a conductive object (branch, tool, rope) that is in contact with one.', '**直接接触**：身体任何部位碰到带电导体。**间接接触**：身体碰到与带电导体接触的导电物体（树枝、工具、绳索）。', '**Sentuhan langsung:** mana-mana bahagian badan menyentuh konduktor bertenaga. **Sentuhan tidak langsung:** badan menyentuh objek konduktif (dahan, alat, tali) yang bersentuhan dengannya.'),
+        T('Rubber gloves and electrical-resistant footwear provide **no** protection for tree workers.', '橡胶手套和防电鞋对树木作业人员**没有**任何保护作用。', 'Sarung tangan getah dan kasut tahan elektrik **tidak** memberi perlindungan kepada pekerja pokok.'),
+        T('No corded electric tools near energized conductors; no aluminum pole tools or ladders where contact is possible.', '带电导线附近不可使用插电式电动工具；有接触可能时不可使用铝制高枝工具或铝梯。', 'Tiada alat elektrik berwayar berhampiran konduktor bertenaga; tiada alat galah atau tangga aluminium jika sentuhan mungkin berlaku.'),
+      ], [255, 256]],
+    ] },
+    { id: 'saws', h: T('Chain saws and felling', '链锯与伐木', 'Gergaji rantai dan tebangan'), b: [
+      ['p', T('**Kickback** happens when the **upper quadrant of the bar tip** contacts an object. Stand where the saw cannot hit you, use **both hands**, never cut above shoulder height, and engage the chain brake when moving. Aloft, only trained climbers use chain saws, and they must be secured by a **second means** (e.g., a lanyard) in addition to the climbing line.',
+        '**回弹**发生在**导板前端上方四分之一**碰到物体时。站在锯子打不到你的位置、**双手**握锯、绝不在肩膀以上高度锯切，移动时要启动链条制动。在树上，只有受过训练的攀树员才能使用链锯，且除了攀爬绳之外必须有**第二道保护**（如安全挂绳）。',
+        '**Hentakan balik** berlaku apabila **kuadran atas hujung bar** menyentuh objek. Berdiri di tempat gergaji tidak boleh mengenai anda, guna **kedua-dua tangan**, jangan memotong melebihi paras bahu, dan aktifkan brek rantai semasa bergerak. Di atas pokok, hanya pemanjat terlatih menggunakan gergaji rantai, dan mesti dijamin dengan **cara kedua** (cth. tali lanyard) selain tali panjat.'), [257, 258, 269]],
+      ['fig', 'fell'],
+      ['p', T('Felling notches include the **open-face**, **conventional (45°)** and **Humboldt** notches. An **open-face notch of 70° or more** lets the hinge control the fall longer and is preferred today. Rules of thumb: notch depth **one-third of the diameter or less**; hinge length about **80%** of the diameter; hinge thickness **5–10%** of the diameter for small to medium trees. Make the top cut first and never bypass the notch apex. Plan a **retreat path at 45°** to either side of the line opposite the direction of fall.',
+        '伐木缺口有**开口式**、**传统式（45°）**和**洪堡式**。**70° 以上的开口式缺口**能让铰链更长时间控制倒向，是目前的首选。经验法则：缺口深度为**直径的三分之一或以下**；铰链长度约为直径的 **80%**；中小型树的铰链厚度为直径的 **5–10%**。先锯上切口，绝不可让两刀越过缺口顶点。规划好**撤退路线**：在倒向的反方向两侧 **45°**。',
+        'Takuk tebangan termasuk takuk **muka terbuka**, **konvensional (45°)** dan **Humboldt**. **Takuk muka terbuka 70° atau lebih** membolehkan engsel mengawal tumbangan lebih lama dan diutamakan kini. Peraturan umum: kedalaman takuk **satu pertiga diameter atau kurang**; panjang engsel kira-kira **80%** diameter; ketebalan engsel **5–10%** diameter untuk pokok kecil hingga sederhana. Buat potongan atas dahulu dan jangan melepasi puncak takuk. Rancang **laluan berundur pada 45°** ke kedua-dua sisi garis bertentangan arah tumbang.'), [258, 259]],
+    ] },
+    { id: 'chippers', h: T('Chippers, aerial lifts and first aid', '碎枝机、高空作业车与急救', 'Pencincang, lif udara dan pertolongan cemas'), b: [
+      ['list', [
+        T('**Chippers:** no loose clothing, jewelry, harnesses or gauntlet gloves; feed brush from the **side** and step away; never reach past the feed chute. Before any work on a chipper, stop the engine, remove the key and make sure the cutter wheel has stopped and is locked.', '**碎枝机**：不可穿宽松衣物、戴首饰、穿安全带或戴长筒手套；从**侧面**送枝后立即走开；身体任何部位都不可越过进料口。维修碎枝机前要熄火、拔钥匙，并确认刀盘已停止并锁定。', '**Pencincang:** tiada pakaian longgar, barang kemas, abah-abah atau sarung tangan bergauntlet; suap dahan dari **sisi** dan berundur; jangan melepasi pelongsor suapan. Sebelum kerja pada pencincang, matikan enjin, cabut kunci dan pastikan roda pemotong berhenti dan dikunci.'),
+        T('**Aerial lifts:** inspect the site first (utilities, ground, outriggers); operators look in the direction of travel and stay aware of every part of the machine; never violate minimum approach distances.', '**高空作业车**：先勘察场地（管线、地面、支腿）；操作员要看着移动方向，并留意机器每一部分；绝不可违反最小接近距离。', '**Lif udara:** periksa tapak dahulu (utiliti, tanah, penyokong); pengendali melihat arah pergerakan dan sedar setiap bahagian mesin; jangan melanggar jarak dekat minimum.'),
+        T('**First aid:** call emergency services; CPR only by trained people; for **shock** (weak rapid pulse, shallow breathing, cool clammy skin) keep the victim lying down and elevate the feet if that will not worsen other injuries.', '**急救**：拨打急救电话；只有受过训练的人才能做心肺复苏；**休克**（脉搏弱而快、呼吸浅、皮肤湿冷）时让伤者平躺，若不会加重其他伤势就抬高双脚。', '**Pertolongan cemas:** hubungi perkhidmatan kecemasan; CPR hanya oleh orang terlatih; untuk **renjatan** (nadi lemah dan laju, pernafasan cetek, kulit sejuk lembap) baringkan mangsa dan angkat kaki jika tidak memburukkan kecederaan lain.'),
+      ], [260, 261, 262, 263, 264, 267]],
+    ] },
+  ],
+  terms: [
+    [T('ANSI Z133', 'ANSI Z133', 'ANSI Z133'), T('U.S. safety standard for arboricultural operations.', '美国树木作业安全标准。', 'Piawaian keselamatan A.S. untuk operasi arborikultur.'), [252]],
+    [T('“Shall” vs. “should”', '「shall」与「should」', '“Shall” lwn. “should”'), T('Mandatory requirement vs. advisory recommendation.', '强制要求与建议。', 'Keperluan wajib lwn. syor nasihat.'), [251, 268]],
+    [T('Personal protective equipment (PPE)', '个人防护装备（PPE）', 'Peralatan perlindungan diri (PPE)'), T('Gear such as helmets, eye, hearing and leg protection.', '安全帽、眼部、听力与腿部防护等装备。', 'Peralatan seperti topi keledar, perlindungan mata, pendengaran dan kaki.'), [253]],
+    [T('Direct contact', '直接接触', 'Sentuhan langsung'), T('Body touching an energized conductor.', '身体碰到带电导体。', 'Badan menyentuh konduktor bertenaga.'), [255]],
+    [T('Indirect contact', '间接接触', 'Sentuhan tidak langsung'), T('Body touching a conductive object in contact with an energized conductor.', '身体碰到与带电导体接触的导电物体。', 'Badan menyentuh objek konduktif yang bersentuhan dengan konduktor bertenaga.'), [255]],
+    [T('Kickback', '回弹', 'Hentakan balik'), T('Sudden upward/backward saw motion when the bar tip’s upper quadrant hits something.', '导板前端上方四分之一碰到物体时，链锯突然向上向后弹起。', 'Gerakan gergaji mendadak ke atas/belakang apabila kuadran atas hujung bar terkena sesuatu.'), [257, 269]],
+    [T('Open-face notch', '开口式缺口', 'Takuk muka terbuka'), T('Felling notch of 70° or more; lets the hinge control the fall longer.', '70° 以上的伐木缺口，让铰链更长时间控制倒向。', 'Takuk tebangan 70° atau lebih; engsel mengawal tumbangan lebih lama.'), [258]],
+    [T('Hinge', '铰链（留弦）', 'Engsel'), T('Uncut wood between notch and back cut that steers the fall.', '缺口与后切口之间未锯断、控制倒向的木材。', 'Kayu tidak dipotong antara takuk dan potongan belakang yang mengemudi tumbangan.'), [258, 259]],
+    [T('Drop zone', '落物区', 'Zon jatuh'), T('Area where branches are dropped or lowered; enter only on “All clear”.', '枝条被丢下或放下的区域；听到「All clear」才能进入。', 'Kawasan dahan dijatuhkan atau diturunkan; masuk hanya selepas “All clear”.'), [254]],
+    [T('Shock', '休克', 'Renjatan'), T('Weak rapid pulse, shallow breathing, cool clammy skin after injury.', '受伤后脉搏弱而快、呼吸浅、皮肤湿冷。', 'Nadi lemah dan laju, pernafasan cetek, kulit sejuk lembap selepas kecederaan.'), [263, 267]],
+  ],
+  quiz: [
+    [T('In safety standards, the word “shall” means', '在安全标准中，「shall」表示', 'Dalam piawaian keselamatan, perkataan “shall” bermaksud'),
+      [T('a mandatory requirement', '强制要求', 'keperluan wajib'), T('an advisory recommendation', '建议', 'syor nasihat'), T('optional', '可选', 'pilihan'), T('only for supervisors', '只适用于主管', 'hanya untuk penyelia')], 0,
+      T('“Should” is advisory.', '「should」是建议性的。', '“Should” ialah nasihat.'), [251, 268]],
+    [T('Which lines must be treated as energized with potentially fatal voltage?', '哪些线路必须视为带有可能致命的电压？', 'Talian manakah mesti dianggap bertenaga dengan voltan yang boleh membawa maut?'),
+      [T('All of them, including telephone and cable TV wires', '全部，包括电话与有线电视线', 'Semuanya, termasuk wayar telefon dan TV kabel'), T('Only high-voltage transmission lines', '只有高压输电线', 'Hanya talian penghantaran voltan tinggi'), T('Only bare wires', '只有裸线', 'Hanya wayar terdedah'), T('Only lines with sparks', '只有冒火花的线', 'Hanya talian yang berpercikan')], 0,
+      T('Communication lines can become energized too.', '通信线也可能带电。', 'Talian komunikasi juga boleh menjadi bertenaga.'), [255]],
+    [T('Chain saw kickback is caused by', '链锯回弹是什么造成的？', 'Hentakan balik gergaji rantai disebabkan oleh'),
+      [T('the upper quadrant of the bar tip contacting an object', '导板前端上方四分之一碰到物体', 'kuadran atas hujung bar menyentuh objek'), T('low chain tension only', '只是链条张力不足', 'ketegangan rantai rendah sahaja'), T('a worn sprocket', '链轮磨损', 'sproket haus'), T('cutting with the bottom of the bar', '用导板底部锯切', 'memotong dengan bahagian bawah bar')], 0,
+      T('Keep the tip clear and use both hands.', '注意导板前端，双手握锯。', 'Jauhkan hujung bar dan guna kedua-dua tangan.'), [257, 269]],
+    [T('A rule of thumb for felling notch depth is', '伐木缺口深度的经验法则是', 'Peraturan umum kedalaman takuk tebangan ialah'),
+      [T('one-third of the diameter or less', '直径的三分之一或以下', 'satu pertiga diameter atau kurang'), T('half the diameter', '直径的一半', 'separuh diameter'), T('two-thirds of the diameter', '直径的三分之二', 'dua pertiga diameter'), T('10% of the diameter', '直径的 10%', '10% diameter')], 0,
+      T('Hinge length is about 80% of the diameter.', '铰链长度约为直径的 80%。', 'Panjang engsel kira-kira 80% diameter.'), [258]],
+    [T('Gauntlet-type gloves are dangerous when', '在什么情况下长筒（护腕式）手套很危险？', 'Sarung tangan bergauntlet berbahaya apabila'),
+      [T('feeding brush into a chipper', '往碎枝机送枝时', 'menyuap dahan ke dalam pencincang'), T('sharpening a chain', '磨链时', 'mengasah rantai'), T('climbing with a rope', '用绳攀爬时', 'memanjat dengan tali'), T('raking leaves', '耙叶子时', 'menyapu daun')], 0,
+      T('They can catch on brush and pull the worker into the chipper.', '它们可能被枝条勾住，把人拖进碎枝机。', 'Ia boleh tersangkut pada dahan dan menarik pekerja ke dalam pencincang.'), [253, 260]],
+    [T('Do rubber gloves protect a tree worker from electrical contact?', '橡胶手套能保护树木作业人员免于触电吗？', 'Adakah sarung tangan getah melindungi pekerja pokok daripada sentuhan elektrik?'),
+      [T('No, they provide no protection', '不能，毫无保护作用', 'Tidak, tiada perlindungan'), T('Yes, always', '能，任何时候都能', 'Ya, sentiasa'), T('Only when wet', '只有湿的时候', 'Hanya apabila basah'), T('Only below 1,000 volts', '只在 1,000 伏以下', 'Hanya di bawah 1,000 volt')], 0,
+      T('The same is true of electrical-resistant footwear.', '防电鞋也一样。', 'Begitu juga kasut tahan elektrik.'), [255]],
+    [T('The preferred retreat path when felling is', '伐木时首选的撤退路线是', 'Laluan berundur pilihan semasa menebang ialah'),
+      [T('45° to either side of the line opposite the fall', '倒向反方向两侧 45°', '45° ke kedua-dua sisi garis bertentangan arah tumbang'), T('straight behind the tree', '树的正后方', 'lurus di belakang pokok'), T('in the direction of fall', '倒向的方向', 'ke arah tumbang'), T('wherever is closest', '哪里最近就往哪里', 'mana-mana yang paling dekat')], 0,
+      T('Straight back is dangerous if the butt kicks back.', '如果树干基部回弹，正后方非常危险。', 'Lurus ke belakang berbahaya jika pangkal tersentak ke belakang.'), [258]],
+  ],
+};

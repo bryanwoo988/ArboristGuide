@@ -1,0 +1,83 @@
+const T = (en, zh, ms) => ({ en, zh, ms });
+
+export default {
+  n: 16,
+  objectives: [
+    T('Inspect climbing gear and choose appropriate ropes and knots.', '检查攀树装备，选择合适的绳索与绳结。', 'Memeriksa peralatan panjat dan memilih tali serta simpulan yang sesuai.'),
+    T('Inspect a tree before climbing, ascend safely and choose a tie-in point.', '攀爬前检查树木、安全上树并选择系绳点。', 'Memeriksa pokok sebelum memanjat, naik dengan selamat dan memilih titik ikatan.'),
+    T('Work safely aloft, understand rigging forces, and know aerial rescue priorities.', '在树上安全作业，理解吊放受力，并了解空中救援要点。', 'Bekerja dengan selamat di atas, memahami daya rigging, dan mengetahui keutamaan menyelamat udara.'),
+  ],
+  sections: [
+    { id: 'gear', h: T('Equipment and ropes', '装备与绳索', 'Peralatan dan tali'), b: [
+      ['p', T('Before climbing, inspect all safety equipment, then the tree. All gear must meet the applicable standards and must not be altered; inspect it according to the manufacturer. Check saddles for wear and stitching; **snaps and carabiners must be self-closing and self-locking**. Prusik loops and split-tails must meet the minimum strength of climbing lines.',
+        '攀爬前先检查所有安全装备，再检查树木。所有装备都必须符合相关标准且不得改装；依制造商说明检查。检查安全座带是否磨损、缝线是否完好；**钩扣和铁锁必须能自动关闭、自动上锁**。普鲁士绳环与分离尾绳必须达到攀爬绳的最低强度。',
+        'Sebelum memanjat, periksa semua peralatan keselamatan, kemudian pokok. Semua peralatan mesti memenuhi piawaian dan tidak boleh diubah suai; periksa mengikut pengilang. Periksa abah-abah untuk kehausan dan jahitan; **cangkuk dan karabiner mesti tertutup sendiri dan terkunci sendiri**. Gelung Prusik dan ekor belah mesti memenuhi kekuatan minimum tali panjat.'), [273, 274]],
+      ['list', [
+        T('**3-strand** rope: relatively low strength, high stretch and inexpensive.', '**三股绳**：强度较低、伸长率高、价格便宜。', 'Tali **3 lembar**: kekuatan agak rendah, regangan tinggi dan murah.'),
+        T('**12-strand** braids may have no core; **24-strand** climbing lines are usually spliceable double braids, often 7/16 in (11 mm).', '**12 股**编织绳可能没有芯；**24 股**攀爬绳通常是可编结的双层编织绳，常见直径 7/16 英寸（11 毫米）。', 'Tali anyaman **12 lembar** mungkin tiada teras; tali panjat **24 lembar** biasanya anyaman berganda yang boleh disambat, selalunya 7/16 in (11 mm).'),
+        T('**Double braids** share the load between core and cover, so they are not recommended for natural-crotch rigging, where friction unbalances them.', '**双层编织绳**由芯与外皮共同承重，所以不建议用于天然枝杈吊放，因为摩擦会使受力失衡。', 'Tali **anyaman berganda** berkongsi beban antara teras dan sarung, jadi tidak disyorkan untuk rigging celah semula jadi, kerana geseran mengganggu keseimbangan.'),
+        T('Set a **working-load limit (WLL)** far below tensile strength; repeated loading (cycles to failure) also weakens rope.', '设定远低于抗拉强度的**工作荷载上限（WLL）**；反复受力（疲劳循环）也会使绳索变弱。', 'Tetapkan **had beban kerja (WLL)** jauh di bawah kekuatan tegangan; beban berulang (kitaran hingga gagal) juga melemahkan tali.'),
+      ], [274, 275]],
+    ] },
+    { id: 'preclimb', h: T('Before you climb', '攀爬之前', 'Sebelum memanjat'), b: [
+      ['key', T('Look carefully for **electrical conductors** and utility lines, and check the **root crown**. Use the inspection to plan the climb: climb on the side away from conductors and avoid large dead branches. Keep watching for hazards and defects as you go.', '仔细寻找**电力导线**与公用管线，并检查**根颈**。利用这次检查规划攀爬：从远离导线的一侧上树，避开粗大的枯枝。攀爬过程中持续留意危险与缺陷。', 'Cari **konduktor elektrik** dan talian utiliti dengan teliti, dan periksa **mahkota akar**. Gunakan pemeriksaan untuk merancang panjatan: panjat di sisi jauh dari konduktor dan elakkan dahan mati yang besar. Terus perhatikan bahaya dan kecacatan.'), [280]],
+      ['fig', 'climb'],
+      ['list', [
+        T('Stay **tied in** or otherwise secured whenever entering or working in a tree; two lanyards (or a 2-in-1) let you stay secured while passing limbs.', '进入或在树上作业时都要保持**系挂**或以其他方式固定；使用两条挂绳（或二合一挂绳）可在越过枝条时始终保持固定。', 'Kekal **terikat** atau dijamin setiap kali masuk atau bekerja di atas pokok; dua lanyard (atau 2-dalam-1) membolehkan anda kekal terjamin semasa melepasi dahan.'),
+        T('A throwline and shot pouch set the line accurately; ascend by **body thrust**, the **secured footlock** (Prusik tied on both parts of the line, hands kept below the hitch) or **single rope technique** with backup ascenders and specific training.', '用投掷绳与投掷袋准确挂绳；以**身体推进法**、**有保护的脚锁法**（在绳的两股上打普鲁士结，双手保持在结下方）或**单绳技术**（配备后备上升器并受专门训练）上升。', 'Tali lontar dan uncang peluru memasang tali dengan tepat; naik dengan **tolakan badan**, **kunci kaki berjamin** (Prusik diikat pada kedua-dua bahagian tali, tangan di bawah ikatan) atau **teknik tali tunggal** dengan penaik sandaran dan latihan khusus.'),
+        T('Never spur up a tree without a work-positioning lanyard and/or climbing line. Never use a wire-core lanyard near conductors; its wire core does not stop a chain saw either.', '绝不可在没有定位挂绳和/或攀爬绳的情况下用脚钉上树。导线附近绝不可使用钢芯挂绳；钢芯也挡不住链锯。', 'Jangan memanjat dengan taji tanpa lanyard kedudukan kerja dan/atau tali panjat. Jangan guna lanyard berteras dawai berhampiran konduktor; teras dawainya juga tidak menahan gergaji rantai.'),
+      ], [280, 281, 282]],
+    ] },
+    { id: 'tiein', h: T('Tying in and working aloft', '系挂与树上作业', 'Mengikat dan bekerja di atas'), b: [
+      ['list', [
+        T('The **higher the tie-in point** above the work, the farther out you can move on the limbs.', '**系挂点越高**于作业位置，就能在枝条上走得越远。', 'Semakin **tinggi titik ikatan** di atas kerja, semakin jauh anda boleh bergerak di dahan.'),
+        T('Never tie in where a slip could **swing you toward power lines**. Choose a crotch wide enough for the rope; the main branch should generally be **at least 4 in (10 cm)** in diameter, with the rope in the union against the trunk.', '绝不可在可能让你一滑就**荡向电线**的位置系挂。选择足以让绳子顺利通过的枝杈；主枝直径一般应**至少 4 英寸（10 厘米）**，绳子要位于贴近树干的枝杈内。', 'Jangan mengikat di tempat yang boleh **menghayunkan anda ke arah talian elektrik** jika tergelincir. Pilih celah yang cukup lebar untuk tali; dahan utama biasanya **sekurang-kurangnya 4 in (10 cm)** diameter, dengan tali dalam sambungan rapat ke batang.'),
+        T('Tie a **figure-8 stopper knot** in the tail of the climbing hitch, and in the end of the line in tall trees.', '在攀爬结的尾端打**8 字止结**；在高树上，绳尾也要打止结。', 'Ikat **simpulan penahan angka 8** pada ekor ikatan panjat, dan pada hujung tali di pokok tinggi.'),
+        T('Keep **three points of contact** whenever your weight is not on the line; walk backward or sideways out on limbs, keeping tension on the line.', '体重没有压在绳上时要保持**三点接触**；在枝条上要倒退或侧行，并保持绳子张力。', 'Kekalkan **tiga titik sentuhan** apabila berat anda tidak pada tali; berjalan ke belakang atau ke sisi di dahan, mengekalkan ketegangan tali.'),
+        T('With a chain saw aloft you must be secured by a **work-positioning lanyard in addition to the climbing line**. Hang pole tools vertically with the sharp edge away from you.', '在树上使用链锯时，**除攀爬绳外还必须用定位挂绳**固定。高枝工具要垂直挂好，刃口朝外。', 'Dengan gergaji rantai di atas, anda mesti dijamin dengan **lanyard kedudukan kerja selain tali panjat**. Gantung alat galah secara menegak dengan mata tajam menjauhi anda.'),
+      ], [283, 284, 285]],
+    ] },
+    { id: 'rigging', h: T('Rigging and rescue', '吊放与救援', 'Rigging dan menyelamat'), b: [
+      ['p', T('Loads on climbing and rigging gear can be **many times the weight** of the climber or the piece, because of dynamic loading. Most connectors are not designed for dynamic loading. Arborist blocks have side plates that protect the rope; never attach lines to the side plates. **Butt-hitching** can shock-load the rope heavily. The classic **drop cut** removes large limbs; the **snap cut** controls small pieces. Never cut and throw a piece too big to control.',
+        '由于动态负荷，攀爬与吊放装备承受的力量可能是攀树员或木段**重量的许多倍**。多数连接器并非为动态负荷设计。树艺滑轮的侧板能保护绳子；绝不可把绳子直接挂在侧板上。**基部系吊法**可能使绳子承受很大的冲击荷载。经典的**落枝切**用于移除大枝；**折断切**用于控制小段木材。绝不可锯下后抛掷大到无法控制的木段。',
+        'Beban pada peralatan panjat dan rigging boleh **berkali-kali ganda berat** pemanjat atau kepingan, akibat beban dinamik. Kebanyakan penyambung tidak direka untuk beban dinamik. Blok arboris mempunyai plat sisi yang melindungi tali; jangan ikat tali pada plat sisi. **Butt-hitching** boleh menghentak tali dengan kuat. **Potongan jatuh** klasik membuang dahan besar; **potongan patah** mengawal kepingan kecil. Jangan potong dan lontar kepingan yang terlalu besar untuk dikawal.'), [288, 289, 290, 291, 292]],
+      ['safe', T('**Aerial rescue:** start immediately and call for help; a lone rescuer calls for assistance first. If there is any chance of electrical contact, do not attempt a rescue until contact is broken, and **never climb a tree or rope that may be energized**. Do not become a second victim. Keep a separate rescue kit ready (climbing line, saddle, lanyard, throwline, spurs, pole pruner, sharp knife, first-aid kit), not stored on a truck that could become energized.', '**空中救援**：立即开始并呼叫支援；只有一名救援者时要先求援。只要可能触电，在断电之前不可施救，**绝不可攀爬可能带电的树或绳**。不要成为第二个受害者。准备一套独立的救援包（攀爬绳、座带、挂绳、投掷绳、脚钉、高枝剪、利刀、急救箱），不要放在可能带电的车上。', '**Menyelamat udara:** mulakan segera dan minta bantuan; penyelamat seorang diri meminta bantuan dahulu. Jika ada kemungkinan sentuhan elektrik, jangan cuba menyelamat sehingga sentuhan diputuskan, dan **jangan panjat pokok atau tali yang mungkin bertenaga**. Jangan menjadi mangsa kedua. Sediakan kit penyelamat berasingan (tali panjat, abah-abah, lanyard, tali lontar, taji, pemangkas galah, pisau tajam, peti pertolongan cemas), tidak disimpan dalam trak yang boleh bertenaga.'), [286, 287]],
+    ] },
+  ],
+  terms: [
+    [T('Climbing hitch', '攀爬结', 'Ikatan panjat'), T('Friction hitch that lets a climber move along and hold on the rope.', '让攀树员能沿绳移动并制停的摩擦结。', 'Ikatan geseran yang membolehkan pemanjat bergerak dan berhenti pada tali.'), [283, 284]],
+    [T('Split-tail', '分离尾绳', 'Ekor belah'), T('Separate short line tying the friction hitch, giving an open system.', '用来打摩擦结的独立短绳，形成开放式系统。', 'Tali pendek berasingan untuk ikatan geseran, memberi sistem terbuka.'), [283, 284]],
+    [T('Lanyard', '挂绳', 'Lanyard'), T('Work-positioning strap or rope securing the climber to the tree.', '把攀树员固定在树上的定位带或绳。', 'Tali kedudukan kerja yang menjamin pemanjat pada pokok.'), [280, 282]],
+    [T('Stopper knot', '止结', 'Simpulan penahan'), T('Figure-8 knot preventing a rope end from passing through a hitch.', '防止绳端穿过绳结的 8 字结。', 'Simpulan angka 8 yang menghalang hujung tali melepasi ikatan.'), [283, 284]],
+    [T('Secured footlock', '有保护的脚锁', 'Kunci kaki berjamin'), T('Rope ascent with a Prusik tied on both parts of the line.', '在绳的两股上打普鲁士结的上升方法。', 'Pendakian tali dengan Prusik diikat pada kedua-dua bahagian tali.'), [281]],
+    [T('Single rope technique (SRT)', '单绳技术（SRT）', 'Teknik tali tunggal (SRT)'), T('Climbing a single, anchored line with ascenders.', '利用上升器在单根固定绳上攀爬。', 'Memanjat satu tali bertambat dengan penaik.'), [282]],
+    [T('Working-load limit (WLL)', '工作荷载上限（WLL）', 'Had beban kerja (WLL)'), T('Maximum load for routine use, set well below tensile strength.', '日常使用的最大荷载，远低于抗拉强度。', 'Beban maksimum untuk kegunaan rutin, jauh di bawah kekuatan tegangan.'), [275]],
+    [T('Dynamic loading', '动态负荷', 'Beban dinamik'), T('Shock forces far higher than a load’s static weight.', '远大于静重的冲击力。', 'Daya hentakan jauh lebih tinggi daripada berat statik.'), [288, 290]],
+    [T('Arborist block', '树艺滑轮', 'Blok arboris'), T('Rigging pulley whose side plates protect the rope.', '侧板能保护绳子的吊放滑轮。', 'Takal rigging yang plat sisinya melindungi tali.'), [289]],
+    [T('Butt-hitching', '基部系吊', 'Butt-hitching'), T('Tying a piece above the cut with the line running below; high shock loads.', '在锯口上方系住木段、绳从下方通过；冲击荷载很大。', 'Mengikat kepingan di atas potongan dengan tali di bawah; beban hentakan tinggi.'), [290]],
+    [T('Snap cut', '折断切', 'Potongan patah'), T('Two bypassing cuts that let a small piece hinge and snap off under control.', '两刀交错，让小木段铰接后受控折断。', 'Dua potongan berselisih yang membolehkan kepingan kecil berengsel dan patah terkawal.'), [291]],
+  ],
+  quiz: [
+    [T('Snaps and carabiners used in climbing must be', '攀树用的钩扣与铁锁必须', 'Cangkuk dan karabiner untuk memanjat mesti'),
+      [T('self-closing and self-locking', '能自动关闭、自动上锁', 'tertutup sendiri dan terkunci sendiri'), T('aluminum only', '只能是铝制', 'aluminium sahaja'), T('painted orange', '漆成橙色', 'dicat oren'), T('single-action', '单动作开启', 'tindakan tunggal')], 0,
+      T('All gear must meet standards and must not be altered.', '所有装备都须符合标准且不得改装。', 'Semua peralatan mesti memenuhi piawaian dan tidak diubah.'), [273]],
+    [T('When choosing a tie-in point, you should avoid one that', '选择系挂点时，应避免', 'Apabila memilih titik ikatan, elakkan titik yang'),
+      [T('could swing you toward power lines', '可能让你荡向电线的位置', 'boleh menghayunkan anda ke arah talian elektrik'), T('is high above the work', '远高于作业处的位置', 'tinggi di atas kerja'), T('is on a 6-in limb', '在 6 英寸粗的枝条上', 'pada dahan 6 in'), T('has the rope against the trunk', '绳子贴着树干的位置', 'tali rapat ke batang')], 0,
+      T('Generally the main branch should be at least 4 in (10 cm) in diameter.', '主枝直径一般应至少 4 英寸（10 厘米）。', 'Dahan utama biasanya sekurang-kurangnya 4 in (10 cm).'), [283]],
+    [T('Which knot is tied in the tail of the climbing hitch as a stopper?', '攀爬结尾端常打哪种止结？', 'Simpulan manakah diikat pada ekor ikatan panjat sebagai penahan?'),
+      [T('Figure-8', '8 字结', 'Angka 8'), T('Square knot', '平结', 'Simpulan empat segi'), T('Slip knot', '活结', 'Simpulan gelincir'), T('Clove hitch', '双套结', 'Ikatan cengkih')], 0,
+      T('It stops the end from going through the hitch.', '防止绳端穿过绳结。', 'Ia menghalang hujung melepasi ikatan.'), [283]],
+    [T('When using a chain saw in a tree, the climber must be secured by', '在树上使用链锯时，攀树员必须以什么固定？', 'Apabila menggunakan gergaji rantai di atas pokok, pemanjat mesti dijamin dengan'),
+      [T('a work-positioning lanyard in addition to the climbing line', '攀爬绳外加定位挂绳', 'lanyard kedudukan kerja selain tali panjat'), T('the climbing line only', '只用攀爬绳', 'tali panjat sahaja'), T('climbing spurs only', '只用脚钉', 'taji sahaja'), T('a wire-core lanyard only', '只用钢芯挂绳', 'lanyard berteras dawai sahaja')], 0,
+      T('A wire core does not protect a lanyard from a chain saw.', '钢芯挡不住链锯。', 'Teras dawai tidak melindungi lanyard daripada gergaji rantai.'), [282, 285]],
+    [T('Loads on rigging equipment can be', '吊放装备承受的荷载可能', 'Beban pada peralatan rigging boleh'),
+      [T('many times the weight of the piece being rigged', '是所吊木段重量的许多倍', 'berkali-kali ganda berat kepingan'), T('always less than the piece’s weight', '总是小于木段重量', 'sentiasa kurang daripada berat kepingan'), T('exactly the piece’s weight', '刚好等于木段重量', 'tepat berat kepingan'), T('zero if a block is used', '用滑轮就是零', 'sifar jika blok digunakan')], 0,
+      T('Dynamic loading multiplies forces.', '动态负荷会把力放大。', 'Beban dinamik menggandakan daya.'), [288, 292]],
+    [T('In an aerial rescue where electrical contact is possible, you should', '在可能触电的空中救援中，你应该', 'Dalam penyelamatan udara di mana sentuhan elektrik mungkin, anda patut'),
+      [T('not attempt rescue until contact is broken', '在断电前不要施救', 'tidak cuba menyelamat sehingga sentuhan diputuskan'), T('climb up quickly to help', '赶快爬上去帮忙', 'memanjat dengan cepat untuk membantu'), T('pull the victim’s rope', '拉伤者的绳子', 'menarik tali mangsa'), T('use a wire-core lanyard', '使用钢芯挂绳', 'menggunakan lanyard berteras dawai')], 0,
+      T('Never climb a tree or rope that may be energized; do not become a second victim.', '绝不可攀爬可能带电的树或绳；不要成为第二个受害者。', 'Jangan panjat pokok atau tali yang mungkin bertenaga; jangan menjadi mangsa kedua.'), [286]],
+    [T('Double-braid ropes are not recommended for natural-crotch rigging because', '为什么不建议用双层编织绳进行天然枝杈吊放？', 'Tali anyaman berganda tidak disyorkan untuk rigging celah semula jadi kerana'),
+      [T('friction unbalances the load between core and cover', '摩擦使芯与外皮的受力失衡', 'geseran mengganggu keseimbangan beban antara teras dan sarung'), T('they are too cheap', '太便宜', 'terlalu murah'), T('they float', '会浮起来', 'ia terapung'), T('they cannot be spliced', '不能编结', 'ia tidak boleh disambat')], 0,
+      T('Core and cover share the load almost equally only when friction is even.', '只有摩擦均匀时，芯与外皮才几乎平均分担荷载。', 'Teras dan sarung berkongsi beban hampir sama hanya apabila geseran sekata.'), [275]],
+  ],
+};
