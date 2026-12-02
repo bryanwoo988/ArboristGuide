@@ -5,6 +5,7 @@ import { t, L } from './i18n.js';
 import * as store from './store.js';
 import { el, iconEl, shuffle, toast, confetti } from './ui.js';
 import { CHAPTERS, loadChapter, loadAll } from './content/index.js';
+import { DOMAINS } from './exam.js';
 
 export async function hub() {
   const st = store.get();
@@ -16,6 +17,7 @@ export async function hub() {
     el('p', { class: 'lede' }, t('practiceIntro')),
     el('div', { class: 'grid2' },
       tile('#/exam', 'timer', t('mockExam'), t('mockExamHint') + (best != null ? ` ${t('best', { s: best })}` : '')),
+      tile('#/blueprint', 'target', t('blueprint'), t('blueprintHint')),
       tile('#/cards', 'cards', t('flashcards'), t('flashcardsHint')),
       tile('#/wrong', 'quiz', `${t('wrongAnswers')} (${st.wrong.length})`, t('wrongHint')),
       tile('#/glossary', 'book', t('glossary'), t('glossaryHint'))),
@@ -76,7 +78,7 @@ function runner(ctx, { title, items, onDone, back }) {
       el('p', { class: 'muted' }, t('yourScore')),
       el('div', { class: 'scorebig' }, `${pct}%`),
       el('p', {}, `${right} / ${items.length} · ${t('examTime')} ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`),
-      Object.keys(per).length > 1 ? el('div', {}, el('h3', {}, t('domainScores')), el('ul', { class: 'source-list' }, Object.entries(per).map(([c, [a, b]]) => el('li', {}, `${t('chapterN', { n: c })} ${L(CHAPTERS[c - 1].title)}: ${a}/${b}`)))) : null,
+      Object.keys(per).length > 1 ? domainResults(items, per) : null,
       el('p', { class: 'muted' }, t('passMark')),
       el('div', { class: 'btnrow' }, el('button', { type: 'button', class: 'button', onclick: () => { items.forEach(q => delete q._order); i = 0; right = 0; for (const k in per) delete per[k]; draw(); } }, t('tryAgain')), back));
   }
@@ -94,10 +96,27 @@ export async function chapterQuiz(ctx, n) {
   });
 }
 
+/* 40 questions shared out by the ISA exam-outline domain weights
+   (Job Task Analysis 2022), drawn from the chapters mapped to each domain. */
+export function weightedPick(all, total = 40) {
+  const quotas = DOMAINS.map(d => ({ d, n: Math.max(1, Math.round((total * d.w) / 100)) }));
+  let diff = total - quotas.reduce((a, q) => a + q.n, 0);
+  quotas.sort((a, b) => b.d.w - a.d.w);
+  for (let i = 0; diff !== 0; i = (i + 1) % quotas.length) { quotas[i].n += Math.sign(diff); diff -= Math.sign(diff); }
+  const out = [];
+  for (const { d, n } of quotas) out.push(...shuffle(all.filter(q => d.ch.includes(q.ch))).slice(0, n));
+  return shuffle(out);
+}
+
+function domainResults(items, per) {
+  const byDom = DOMAINS.map(d => { const [a, b] = d.ch.reduce((s, c) => { const v = per[c] || [0, 0]; return [s[0] + v[0], s[1] + v[1]]; }, [0, 0]); return { d, a, b }; }).filter(x => x.b);
+  return el('div', {}, el('h3', {}, t('domainScores')), el('ul', { class: 'source-list' }, byDom.map(({ d, a, b }) => el('li', {}, `${L(d.name)} (${d.w}%): ${a}/${b}`))));
+}
+
 export async function exam(ctx) {
   const all = (await loadAll()).flatMap(c => c.quiz);
   return runner(ctx, {
-    title: t('mockExam'), items: shuffle(all).slice(0, 40),
+    title: t('mockExam'), items: weightedPick(all),
     onDone: (pct, secs) => store.addExam(pct, secs),
     back: el('a', { class: 'button quiet', href: '#/practice' }, '← ', t('practice')),
   });

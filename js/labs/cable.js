@@ -8,6 +8,7 @@ export default {
   mission: T('Cable a weak codominant union so every check passes.', '为薄弱的等势茎连接安装拉索，并通过所有检查。', 'Pasang kabel pada sambungan kodominan lemah supaya semua semakan lulus.'),
   caption: T('Guide rules for cable height, lag size, alignment, termination and tension.', '原书关于拉索高度、方头螺钉尺寸、对齐、端接与张力的规则。', 'Peraturan Panduan untuk ketinggian kabel, saiz lag, penjajaran, penamatan dan ketegangan.'),
   cite: [137, 138, 139, 140],
+  extra: ['purdueSupport'],
   build(ui) {
     const { L } = ui;
     let h = 0.4, dia = 12, hw = 'lag', align = 'off', term = 'splice', tension = 'slack';

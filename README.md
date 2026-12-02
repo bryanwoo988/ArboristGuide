@@ -18,7 +18,8 @@ Live: <https://bryanwoo988.github.io/ArboristGuide/>
 
 - All notes are **summaries written in our own words**; no book text or figures are copied, and the PDF is not in this repository. Practice questions and diagrams are original; each cites the Guide pages it is based on.
 - The Guide’s “Other Sources of Information” for each chapter and its recommended-resource list (pp. v–vii) are listed in the app (chapter footers and **Settings → Sources & citations**).
-- One outside source is used for drawing precision: USDA *Soil Survey Manual* (Handbook 18, 2017) for the soil texture class boundaries.
+- **Exam blueprint** follows ISA’s [Certified Arborist Examination Outline](https://www.isa-arbor.com/Portals/0/Assets/PDF/Certification-Applications/Cert-Exam-Outline-CA.pdf) (Job Task Analysis 2022): 10 domains and weights, mapped to chapters; the mock exam is weighted by domain.
+- **Web sources** (all clickable in the app, accessed 2026-12-02) fill topics whose Guide pages were blank in our scan and support some diagrams: ISA TreesAreGood brochures (New Tree Planting, Mature Tree Care, Pruning Mature Trees, Palms, Avoiding Tree Damage During Construction, Treatment of Trees Damaged by Construction, Recognizing Tree Risk), Penn State Extension (plant diagnostics), Purdue Extension FNR-550 (cabling and bracing), Clemson HGIC (lightning and trees), NC State Extension (construction and tree protection), and the USDA *Soil Survey Manual* (texture classes). The list lives in `WEB` in `js/sources.js`.
 - Lab models marked **“Illustrative model”** (IPM populations, irrigation coverage, risk matrix, soil bars) show the Guide’s rules qualitatively; their numbers are not from the Guide.
 
 ### Pages that were blank in the source scan — please verify
@@ -34,7 +35,7 @@ The PDF used to build v1.0.0 had about 90 blank pages (image data lost in compre
 | **220–225** | Ch. 13 tree protection zones, tunneling, grade changes |
 | 296–298, 306–314, 319–320, 330–332, 337–338 | glossary, answers, index pages |
 
-With a complete scan these notes can be checked and the ⚑ flags removed (`GAPS` in `js/sources.js`).
+Notes on these pages that are confirmed by a linked published source no longer show ⚑; the citation pop-up says which source was used. The rest still show ⚑ until checked against a complete copy of the Guide (`GAPS` in `js/sources.js`).
 
 ## Project layout
 

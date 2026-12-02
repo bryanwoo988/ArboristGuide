@@ -82,10 +82,36 @@ export const REFS = {
   jepson: 'Jepson, J. 2000. The Tree Climber’s Companion. 2nd ed. Beaver Tree Publishing, Longville, MN.',
 };
 
-/* Sources outside the Guide, used only to draw a diagram precisely. */
-export const EXTRA = {
-  usdaTexture: { text: 'Soil Science Division Staff. 2017. Soil Survey Manual. USDA Handbook 18. U.S. Department of Agriculture, Washington, DC. (Soil texture class boundaries.)', url: 'https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual' },
+/* Web sources. Used to (1) draw a diagram precisely, (2) fill topics whose
+   Guide pages were blank in our scan, and (3) map the app to the current
+   ISA exam. Every entry links straight to the source document. Accessed
+   2026-12-02. */
+export const WEB = {
+  outline: { short: 'ISA Exam Outline 2022', text: 'International Society of Arboriculture. 2022. ISA Certified Arborist Examination Outline (based on Job Task Analysis 2022).', url: 'https://www.isa-arbor.com/Portals/0/Assets/PDF/Certification-Applications/Cert-Exam-Outline-CA.pdf' },
+  tagPlanting: { short: 'ISA · New Tree Planting', text: 'International Society of Arboriculture. 2021. New Tree Planting (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/TreesAreGood_New%20Tree%20Planting_0621.pdf' },
+  tagMature: { short: 'ISA · Mature Tree Care', text: 'International Society of Arboriculture. 2021. Mature Tree Care (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/TreesAreGood_Mature%20Tree%20Care_0721.pdf' },
+  tagPruneMature: { short: 'ISA · Pruning Mature Trees', text: 'International Society of Arboriculture. Pruning Mature Trees (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/siteContent/pdf/Web%20TAG%20brochures/TAG_CBweb_Pruning%20Mature%20Trees_v3.pdf' },
+  tagPalms: { short: 'ISA · Palms', text: 'International Society of Arboriculture. 2021. Palms (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/TreesAreGood_Palms_0321.pdf' },
+  tagConstruction: { short: 'ISA · Avoiding Damage During Construction', text: 'International Society of Arboriculture. 2021. Avoiding Tree Damage During Construction (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/TreesAreGood_Avoid%20Damage%20During%20Construction_0721.pdf' },
+  tagTreatConstr: { short: 'ISA · Treating Construction Damage', text: 'International Society of Arboriculture. Treatment of Trees Damaged by Construction (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/siteContent/pdf/Web%20TAG%20brochures/TAG_CBweb_Treat%20Tree%20Damage%20Constr_v3.pdf' },
+  tagRisk: { short: 'ISA · Recognizing Tree Risk', text: 'International Society of Arboriculture. 2021. Recognizing Tree Risk (TreesAreGood consumer brochure).', url: 'https://www.treesaregood.org/Portals/0/TreesAreGood_Recognizing%20Tree%20Risk_0721.pdf' },
+  psuDiag: { short: 'Penn State Ext. · Plant Diagnostics', text: 'Abbey, T. Overview of Plant Diagnostics. Penn State Extension (updated 2025).', url: 'https://extension.psu.edu/overview-of-plant-diagnostics' },
+  purdueSupport: { short: 'Purdue Ext. · Cabling & Bracing', text: 'Purcell, L. Large Tree Cabling and Bracing. FNR-550-W. Purdue University Extension.', url: 'https://www.extension.purdue.edu/extmedia/fnr/fnr-550-w.pdf' },
+  clemsonLightning: { short: 'Clemson HGIC · Lightning and Trees', text: 'Polomski, R.F. 2022. Lightning and Trees. Clemson Cooperative Extension, Home & Garden Information Center.', url: 'https://hgic.clemson.edu/lightning-and-trees/' },
+  ncsuTPZ: { short: 'NC State Ext. · Construction & Tree Protection', text: 'NC State Extension. Construction and Tree Protection. North Carolina State University.', url: 'https://content.ces.ncsu.edu/construction-and-tree-protection' },
+  usdaTexture: { short: 'USDA Soil Survey Manual', text: 'Soil Science Division Staff. 2017. Soil Survey Manual. USDA Handbook 18. U.S. Department of Agriculture, Washington, DC. (Soil texture class boundaries.)', url: 'https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual' },
 };
+/* Kept for older code paths. */
+export const EXTRA = WEB;
+
+/* A link that finds any printed reference in library catalogues. */
+export const catalogUrl = text => {
+  const author = text.split(/[,.]/)[0];
+  const m = text.match(/\d{4}\.\s*(.+?)\.(\s|$)/);
+  const title = (m ? m[1] : text).replace(/\(.*?\)/g, '').replace(/[—–]/g, ' ').trim();
+  return `https://search.worldcat.org/search?q=${encodeURIComponent(`${title} ${author}`)}`;
+};
+export const BOOK_URL = 'https://search.worldcat.org/search?q=bn%3A9781881956693';
 
 /* Chapter "Other Sources of Information" lists. Chapters 8 and 9 were
    blank in the scan, so their lists are the matching titles from the

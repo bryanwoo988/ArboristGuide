@@ -8,6 +8,7 @@ export default {
   mission: T('Get every check green: hole, depth, root flare, mulch, wrapping and staking.', '让每一项检查都变绿：种植穴、深度、根颈、覆盖、包装和立桩。', 'Jadikan semua semakan hijau: lubang, kedalaman, pangkal akar, sungkupan, balutan dan pancang.'),
   caption: T('Guide guidance on hole depth, trunk flare, mulch and staking; values on blank scan pages are flagged.', '原书关于种植深度、根颈、覆盖物和立桩的指引；扫描档空白页上的数值已标注。', 'Panduan tentang kedalaman lubang, pangkal akar, sungkupan dan pancang; nilai pada halaman kosong imbasan ditandakan.'),
   cite: [60, 97, 98, 100, 101, 107, 108],
+  extra: ['tagPlanting'],
   build(ui) {
     const { L } = ui;
     let width = 1, flare = -4, mulch = 7, gap = 0, wrap = 'on', stake = 'tight';
@@ -52,10 +53,10 @@ export default {
       const checks = [
         [width >= 2 && width <= 3, T('Hole about 2–3 × the root-ball width', '种植穴约为土球宽的 2–3 倍', 'Lubang kira-kira 2–3 × lebar bola akar'), T('Widen the hole: roots grow out into loosened soil.', '把种植穴挖宽：根会往松土里长。', 'Lebarkan lubang: akar tumbuh ke tanah yang digemburkan.'), [100]],
         [flare >= 0 && flare <= 2, T('Trunk flare at or just above grade', '根颈与地面齐平或略高', 'Pangkal akar pada atau sedikit di atas paras tanah'), flare < 0 ? T('Too deep: buried flares lead to girdling roots and decline.', '太深：根颈被埋会导致环勒根与衰退。', 'Terlalu dalam: pangkal tertanam membawa akar menjerut dan kemerosotan.') : T('Too high: the root ball will dry out.', '太高：土球会干掉。', 'Terlalu tinggi: bola akar akan kering.'), [97, 98, 164]],
-        [mulch >= 2 && mulch <= 4, T('Mulch a few inches deep', '覆盖物几英寸厚', 'Sungkupan beberapa inci dalam'), T('Wider is better, deeper is not.', '铺宽较好，铺厚不好。', 'Lebih lebar lebih baik, lebih dalam tidak.'), [60, 107]],
-        [gap >= 2, T('Mulch kept off the trunk', '覆盖物不贴树干', 'Sungkupan dijauhkan dari batang'), T('No “mulch volcano”: keep mulch back from the trunk.', '不要堆成「覆盖物火山」：让覆盖物离开树干。', 'Tiada “gunung berapi sungkupan”: jauhkan sungkupan dari batang.'), [107, 165]],
+        [mulch >= 2 && mulch <= 4, T('Mulch 2–4 in deep', '覆盖物 2–4 英寸厚', 'Sungkupan 2–4 in dalam'), T('ISA: 2–3 in for new trees (2–4 in for established ones). Wider is better, deeper is not.', 'ISA：新植树 2–3 英寸（已定植 2–4 英寸）。铺宽较好，铺厚不好。', 'ISA: 2–3 in untuk pokok baharu (2–4 in untuk pokok mantap). Lebih lebar lebih baik, lebih dalam tidak.'), [60, 107]],
+        [gap >= 1, T('Mulch-free ring of 1–2 in at the trunk', '树干周围留 1–2 英寸不铺', 'Gelang bebas sungkupan 1–2 in di batang'), T('No “mulch volcano”: keep mulch back from the trunk.', '不要堆成「覆盖物火山」：让覆盖物离开树干。', 'Tiada “gunung berapi sungkupan”: jauhkan sungkupan dari batang.'), [107, 165]],
         [wrap === 'off', T('Top of burlap, twine and wire removed', '已移除麻布、绳子和铁丝笼上部', 'Bahagian atas guni, tali dan dawai dibuang'), T('Remove materials that could girdle roots or trunk.', '移除可能环勒根或树干的材料。', 'Buang bahan yang boleh menjerut akar atau batang.'), [109]],
-        [stake !== 'tight', T('No rigid, high staking', '没有僵硬的高位立桩', 'Tiada pancang tegar dan tinggi'), T('Stake only if needed, low and loose, with broad flexible ties.', '只在需要时立桩，位置低、绑得松，用宽而有弹性的绑带。', 'Pancang hanya jika perlu, rendah dan longgar, dengan pengikat lebar fleksibel.'), [108, 112]],
+        [stake !== 'tight', T('No rigid, high staking', '没有僵硬的高位立桩', 'Tiada pancang tegar dan tinggi'), T('Stake only if needed (bare root, windy sites), low and loose with broad flexible ties; remove after the first year.', '只在需要时立桩（裸根苗、多风场地），位置低、绑得松，用宽而有弹性的绑带；一年后拆除。', 'Pancang hanya jika perlu (akar terdedah, tapak berangin), rendah dan longgar dengan pengikat lebar fleksibel; tanggalkan selepas tahun pertama.'), [108, 112]],
       ];
       ui.readout.replaceChildren(el('ul', { class: 'checklist' }, checks.map(([ok, good, fix, pages]) => el('li', {}, el('span', { class: `badge ${ok ? 'ok' : 'bad'}` }, ok ? '✓' : '✗'), ' ', L(ok ? good : fix), ' ', el('small', { class: 'muted' }, `(p. ${pages.join(', ')})`)))));
       if (checks.every(c => c[0])) ui.done();

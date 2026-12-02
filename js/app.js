@@ -4,7 +4,8 @@ import { t, L, setLang, lang, LANGS, LANG_NATIVE } from './i18n.js';
 import * as store from './store.js';
 import { el, icon, iconEl, sheet, closeSheet, toast, md, seg, shuffle } from './ui.js';
 import { CHAPTERS, loadChapter, loadAll } from './content/index.js';
-import { BOOK, bookRef, isGap, REFS, EXTRA, CHAPTER_REFS, CHAPTER_REFS_FROM_LIST } from './sources.js';
+import { BOOK, bookRef, isGap, REFS, WEB, CHAPTER_REFS, CHAPTER_REFS_FROM_LIST, catalogUrl, BOOK_URL } from './sources.js';
+import { DOMAINS, domainOf } from './exam.js';
 import { LABS, mountLab } from './labs/index.js';
 import { RELEASES } from './releases.js';
 import { renderShare } from './share.js';
@@ -14,11 +15,26 @@ import * as practice from './practice.js';
 const main = document.getElementById('main');
 
 /* ---------- citations ---------- */
-export function citeChip(pages, chapterN) {
-  if (!pages || !pages.length) return null;
-  const label = pages.length === 1 ? t('page', { p: pages[0] }) : t('pages', { p: compact(pages) });
-  const gap = pages.some(isGap);
-  return el('button', { type: 'button', class: 'cite', title: t('citeTitle'), onclick: () => showCite(pages, chapterN) }, label, gap ? ' ⚑' : '');
+/* A citation list mixes Guide page numbers and web-source keys (see
+   WEB in sources.js). Pages open the full reference; web sources are
+   links straight to the document. */
+export function citeChip(cite, chapterN) {
+  if (!cite || !cite.length) return null;
+  const pages = cite.filter(x => typeof x === 'number');
+  const webs = cite.filter(x => typeof x === 'string' && WEB[x]);
+  const verified = webs.length > 0;
+  const out = [];
+  if (pages.length) {
+    const label = pages.length === 1 ? t('page', { p: pages[0] }) : t('pages', { p: compact(pages) });
+    const gap = pages.some(isGap) && !verified;
+    out.push(el('button', { type: 'button', class: 'cite', title: t('citeTitle'), onclick: () => showCite(pages, chapterN, webs) }, label, gap ? ' ⚑' : ''));
+  }
+  for (const k of webs) out.push(webChip(k));
+  return out.length === 1 ? out[0] : el('span', { class: 'citegroup' }, out);
+}
+export function webChip(k) {
+  const w = WEB[k];
+  return el('a', { class: 'cite web', href: w.url, target: '_blank', rel: 'noopener', title: w.text }, '↗ ', w.short);
 }
 function compact(pages) {
   const p = [...new Set(pages)].sort((a, b) => a - b);
@@ -26,14 +42,15 @@ function compact(pages) {
   for (const x of p.slice(1).concat(Infinity)) { if (x === e + 1) e = x; else { out.push(s === e ? `${s}` : `${s}–${e}`); s = e = x; } }
   return out.join(', ');
 }
-function showCite(pages, chapterN) {
+function showCite(pages, chapterN, webs = []) {
   const ch = chapterN ? CHAPTERS[chapterN - 1] : CHAPTERS.find(c => pages[0] >= c.pages[0] && pages[0] <= c.pages[1]);
   const where = ch ? `${t('chapterN', { n: ch.n })}: ${L(ch.title)}, ` : '';
   const gap = pages.some(isGap);
   sheet(t('citeTitle'), el('div', { class: 'prose refcard' },
     el('p', {}, el('strong', {}, `${where}${pages.length === 1 ? t('page', { p: pages[0] }) : t('pages', { p: compact(pages) })}`)),
-    el('p', {}, `${BOOK.author} ${BOOK.year}. `, el('i', {}, BOOK.title), `. ${BOOK.publisher}. ISBN ${BOOK.isbn}.`),
-    gap ? el('p', { class: 'caution' }, t('citeGap')) : null,
+    el('p', {}, `${BOOK.author} ${BOOK.year}. `, el('a', { href: BOOK_URL, target: '_blank', rel: 'noopener' }, el('i', {}, BOOK.title), ' ↗'), `. ${BOOK.publisher}. ISBN ${BOOK.isbn}.`),
+    gap ? el('p', { class: webs.length ? 'keypoint verified' : 'caution', 'data-label': webs.length ? t('alsoChecked') : t('verify') }, t(webs.length ? 'citeGapVerified' : 'citeGap')) : null,
+    webs.length ? el('div', {}, el('strong', {}, t('alsoChecked')), el('ul', { class: 'source-list' }, webs.map(k => el('li', {}, WEB[k].text, ' ', el('a', { href: WEB[k].url, target: '_blank', rel: 'noopener' }, t('openSource'), ' ↗'))))) : null,
     el('p', { class: 'srcline' }, t('sourcesIntro'))),
     { actions: [el('a', { class: 'button quiet small', href: '#/sources', onclick: closeSheet }, t('sources'))] });
 }
@@ -87,7 +104,8 @@ const VIEWS = {
         el('div', { class: 'btnrow' },
           el('a', { class: 'button', href: cont }, st.last ? t('continueReading') : t('startHere')),
           el('a', { class: 'button quiet', href: '#/labs' }, t('labs')),
-          el('a', { class: 'button quiet', href: '#/practice' }, t('practice')))),
+          el('a', { class: 'button quiet', href: '#/practice' }, t('practice')),
+          el('a', { class: 'button quiet', href: '#/blueprint' }, t('blueprint')))),
       installHint(),
       el('h2', {}, t('allChapters')),
       chapterList(),
@@ -114,6 +132,7 @@ const VIEWS = {
         el('p', { class: 'lede' }, L(ch.blurb))),
       toc,
       ch.objectives.length ? el('div', { class: 'card' }, el('h3', {}, t('objectives')), el('ul', { class: 'prose' }, ch.objectives.map(o => el('li', {}, L(o)))), el('div', { class: 'blockcite' }, citeChip([ch.pages[0] + 1], n))) : null,
+      domainCard(n),
       ch.sections.map(s => renderSection(ch, s)),
       el('section', { class: 'section', id: 'terms' },
         el('h2', {}, t('keyTerms')),
@@ -124,7 +143,8 @@ const VIEWS = {
         el('ul', { class: 'source-list' },
           el('li', {}, `${BOOK.author} ${BOOK.year}. `, el('i', {}, BOOK.title), `, ${t('chapterN', { n })}: ${L(ch.title)}, ${t('pages', { p: `${ch.pages[0]}–${ch.pages[1]}` })}. ${BOOK.publisher}.`)),
         el('h3', { style: 'margin-top:12px' }, t('furtherReading')),
-        el('ul', { class: 'source-list' }, (CHAPTER_REFS[n] || []).map(k => el('li', {}, REFS[k]))),
+        el('ul', { class: 'source-list' }, (CHAPTER_REFS[n] || []).map(k => el('li', {}, REFS[k], ' ', el('a', { href: catalogUrl(REFS[k]), target: '_blank', rel: 'noopener' }, t('findCopy'), ' ↗')))),
+        webSourcesFor(ch),
         CHAPTER_REFS_FROM_LIST.has(n) ? el('p', { class: 'srcline' }, t('citeGap')) : null),
       el('nav', { class: 'btnrow pager' },
         prev ? el('a', { class: 'button quiet', href: `#/ch/${prev.n}` }, '← ', L(prev.title)) : null,
@@ -271,21 +291,64 @@ const VIEWS = {
           el('button', { type: 'button', class: 'button quiet small', onclick: () => { if (confirm(t('resetConfirm'))) { store.resetProgress(); toast(t('resetDone')); } } }, t('resetProgress')))));
   },
 
+  async blueprint() {
+    const max = Math.max(...DOMAINS.map(d => d.w));
+    return el('div', { class: 'page' },
+      el('div', { class: 'eyebrow' }, 'ISA · Job Task Analysis 2022'),
+      el('h1', {}, t('blueprint')),
+      el('p', { class: 'lede' }, t('blueprintIntro')),
+      el('p', {}, webChip('outline')),
+      el('div', { class: 'card' }, el('div', { class: 'domainbars' }, DOMAINS.map(d => el('a', { href: `#/blueprint/${d.id}`, class: 'dbar', onclick: e => { e.preventDefault(); document.getElementById(`d-${d.id}`)?.scrollIntoView({ behavior: 'smooth' }); } },
+        el('span', { class: 'dname' }, L(d.name)), el('span', { class: 'dtrack' }, el('span', { style: `width:${(d.w / max) * 100}%` })), el('b', {}, `${d.w}%`))))),
+      el('a', { class: 'button', href: '#/exam' }, iconEl('timer', 'ic-sm'), ' ', t('mockExam'), ' · ', t('weighted')),
+      DOMAINS.map(d => el('section', { class: 'card domain', id: `d-${d.id}` },
+        el('div', { class: 'sechead' }, el('h2', {}, L(d.name)), el('span', { class: 'badge ok' }, `${d.w}%`)),
+        el('h3', { style: 'margin-top:8px' }, t('tasks')),
+        el('ol', { class: 'prose' }, d.tasks.map(x => el('li', {}, L(x)))),
+        el('h3', { style: 'margin-top:8px' }, t('studyIn')),
+        el('div', { class: 'chips' }, d.ch.map(n => el('a', { class: 'chip', href: `#/ch/${n}` }, `${n}. ${L(CHAPTERS[n - 1].title)}`))),
+        el('h3', { style: 'margin-top:8px' }, t('outlineAdds')),
+        el('ul', { class: 'prose' }, d.extra.map(x => el('li', {}, L(x)))),
+        el('p', { class: 'blockcite' }, webChip('outline'), el('span', { class: 'muted', style: 'font-size:.75rem;margin-left:6px' }, `p. ${d.page}`)))));
+  },
+
   async sources() {
     const used = new Set(Object.values(CHAPTER_REFS).flat());
     return el('div', { class: 'page' },
       el('h1', {}, t('sources')),
       el('p', { class: 'lede' }, t('sourcesIntro')),
       el('section', { class: 'card' }, el('h2', {}, t('primarySource')),
-        el('p', { class: 'refcard', style: 'margin-top:8px' }, `${BOOK.author} ${BOOK.year}. `, el('i', {}, BOOK.title), `. ${BOOK.publisher}. ISBN ${BOOK.isbn}.`),
+        el('p', { class: 'refcard', style: 'margin-top:8px' }, `${BOOK.author} ${BOOK.year}. `, el('a', { href: BOOK_URL, target: '_blank', rel: 'noopener' }, el('i', {}, BOOK.title), ' ↗'), `. ${BOOK.publisher}. ISBN ${BOOK.isbn}.`),
         el('ul', { class: 'source-list', style: 'margin-top:10px' }, CHAPTERS.map(c => el('li', {}, el('a', { href: `#/ch/${c.n}` }, `${t('chapterN', { n: c.n })}: ${L(c.title)}`), `, ${t('pages', { p: `${c.pages[0]}–${c.pages[1]}` })}`))),
-        el('p', { class: 'caution', style: 'margin-top:12px' }, t('citeGap'))),
+        el('p', { class: 'caution', 'data-label': t('verify'), style: 'margin-top:12px' }, t('citeGapSummary'))),
       el('section', { class: 'card' }, el('h2', {}, t('otherSources')),
-        el('ul', { class: 'source-list', style: 'margin-top:8px' }, Object.values(EXTRA).map(x => el('li', {}, x.text, ' ', el('a', { href: x.url, target: '_blank', rel: 'noopener' }, '↗'))))),
+        el('p', { class: 'muted', style: 'margin-top:6px' }, t('webSourcesIntro')),
+        el('ul', { class: 'source-list', style: 'margin-top:8px' }, Object.values(WEB).map(x => el('li', {}, x.text, ' ', el('a', { href: x.url, target: '_blank', rel: 'noopener' }, t('openSource'), ' ↗'), el('br'), el('small', { class: 'muted' }, x.url, ` · ${t('accessed')} 2026-12-02`))))),
       el('section', { class: 'card' }, el('h2', {}, t('guideResources')),
-        el('ul', { class: 'source-list', style: 'margin-top:8px' }, Object.entries(REFS).filter(([k]) => used.has(k)).map(([, v]) => el('li', {}, v)))));
+        el('p', { class: 'muted', style: 'margin-top:6px' }, t('findCopyHint')),
+        el('ul', { class: 'source-list', style: 'margin-top:8px' }, Object.entries(REFS).filter(([k]) => used.has(k)).map(([, v]) => el('li', {}, v, ' ', el('a', { href: catalogUrl(v), target: '_blank', rel: 'noopener' }, t('findCopy'), ' ↗'))))));
   },
 };
+
+function domainCard(n) {
+  const ds = domainOf(n);
+  if (!ds.length) return null;
+  return el('section', { class: 'card domaincard' },
+    el('div', { class: 'eyebrow' }, t('examDomain')),
+    ds.map(d => el('div', { class: 'dline' }, el('a', { href: '#/blueprint' }, el('strong', {}, L(d.name))), el('span', { class: 'badge ok' }, `${d.w}%`))),
+    el('details', {}, el('summary', {}, t('outlineAdds')),
+      el('ul', { class: 'prose' }, ds.flatMap(d => d.extra).map(x => el('li', {}, L(x))))),
+    el('div', { class: 'blockcite' }, webChip('outline')));
+}
+
+function webSourcesFor(ch) {
+  const keys = new Set();
+  for (const s of ch.sections) for (const b of s.b) for (const c of b.cite || []) if (typeof c === 'string' && WEB[c]) keys.add(c);
+  const lab = LABS[ch.lab]; for (const k of lab?.extra || []) keys.add(k);
+  if (!keys.size) return null;
+  return el('div', {}, el('h3', { style: 'margin-top:12px' }, t('otherSources')),
+    el('ul', { class: 'source-list' }, [...keys].map(k => el('li', {}, WEB[k].text, ' ', el('a', { href: WEB[k].url, target: '_blank', rel: 'noopener' }, t('openSource'), ' ↗')))));
+}
 
 function stat(big, small) { return el('div', { class: 'stat' }, el('b', {}, big), el('span', {}, small)); }
 
@@ -310,8 +373,8 @@ function renderBlock(ch, b) {
   const cite = citeChip(b.cite, ch.n);
   switch (b.type) {
     case 'p': return el('p', {}, el('span', { html: md(L(b.body)) }), cite);
-    case 'key': return el('div', { class: 'keypoint' }, el('span', { html: md(L(b.body)) }), cite);
-    case 'safe': return el('div', { class: 'caution' }, el('span', { html: md(L(b.body)) }), cite);
+    case 'key': return el('div', { class: 'keypoint', 'data-label': t('examFocus') }, el('span', { html: md(L(b.body)) }), cite);
+    case 'safe': return el('div', { class: 'caution', 'data-label': t('safetyLabel') }, el('span', { html: md(L(b.body)) }), cite);
     case 'list': return el('div', {}, el('ul', {}, b.body.map(x => el('li', { html: md(L(x)) }))), el('div', { class: 'blockcite' }, cite));
     case 'table': return el('div', {}, el('div', { class: 'tablewrap' }, el('table', {},
       el('thead', {}, el('tr', {}, b.body.head.map(h => el('th', {}, L(h))))),
@@ -408,7 +471,7 @@ async function render() {
 }
 
 function drawChrome(view) {
-  const active = { home: 'home', chapters: 'learn', chapter: 'learn', labs: 'labs', lab: 'labs', practice: 'practice', quiz: 'practice', exam: 'practice', cards: 'practice', wrong: 'practice', library: 'library' }[view];
+  const active = { home: 'home', chapters: 'learn', chapter: 'learn', labs: 'labs', lab: 'labs', practice: 'practice', blueprint: 'practice', quiz: 'practice', exam: 'practice', cards: 'practice', wrong: 'practice', library: 'library' }[view];
   const bar = document.getElementById('tabbar');
   bar.replaceChildren(...TABS.map(([ic, href, key]) => el('a', { href, class: key === active ? 'on' : null, 'aria-current': key === active ? 'page' : null, html: `${icon(ic)}<span>${t(key)}</span>` })));
   document.getElementById('brandText').textContent = t('appName');

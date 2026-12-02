@@ -6,7 +6,7 @@
 
 import { t, L } from '../i18n.js';
 import { el, icon, toast, confetti } from '../ui.js';
-import { EXTRA } from '../sources.js';
+import { WEB } from '../sources.js';
 import trunk from './trunk.js';
 import codit from './codit.js';
 import leaf from './leaf.js';
@@ -48,10 +48,10 @@ export function mountLab(id, host) {
   const rebuild = () => { stage.replaceChildren(); controls.replaceChildren(); readout.replaceChildren(); lab.build(ui); };
   paint();
   lab.build(ui);
-  const extra = (lab.extra || []).map(k => EXTRA[k]).filter(Boolean);
+  const extra = (lab.extra || []).map(k => WEB[k]).filter(Boolean);
   return el('figure', { class: 'figure', id: `lab-${id}` },
     el('header', {}, el('div', {}, el('h3', {}, L(lab.title)), el('span', { class: 'tag' }, L(lab.kind) || t('illustrative'))), host.bookmarkBtn()),
     missionBox, stage, controls, readout,
     el('figcaption', {}, el('span', {}, `${t('basedOn')}: `, L(lab.caption)), host.citeChip(lab.cite, lab.ch),
-      extra.map(x => el('span', {}, ' · ', el('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.text.split('.')[0] + ' ↗')))));
+      extra.map(x => el('a', { class: 'cite web', href: x.url, target: '_blank', rel: 'noopener', title: x.text }, '↗ ', x.short))));
 }

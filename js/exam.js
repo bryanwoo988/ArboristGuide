@@ -1,0 +1,66 @@
+/* ISA Certified Arborist exam blueprint, from the ISA Certified Arborist
+   Examination Outline (Job Task Analysis 2022). Domain names and weights
+   are as published; task lines are short paraphrases. `ch` maps each
+   domain to the chapters of this app; `extra` lists outline topics the
+   2010 Guide treats lightly or not at all. Page numbers are outline pages. */
+
+const T = (en, zh, ms) => ({ en, zh, ms });
+
+export const DOMAINS = [
+  { id: 'bio', w: 11, ch: [1], page: 1, name: T('Tree Biology', '树木生物学', 'Biologi Pokok'),
+    tasks: [T('Recommend tree work from tree anatomy, physiology and biomechanics.', '根据树木解剖、生理与生物力学提出作业建议。', 'Mengesyorkan kerja pokok berdasarkan anatomi, fisiologi dan biomekanik pokok.'),
+      T('Explain the tree life cycle and plan work for each growth stage.', '说明树木生命周期，并依各生长阶段规划作业。', 'Menerangkan kitaran hidup pokok dan merancang kerja mengikut peringkat tumbesaran.')],
+    extra: [T('Phenology (dormancy, flowering, bud break, senescence)', '物候（休眠、开花、萌芽、衰老）', 'Fenologi (dorman, berbunga, pecah tunas, penuaan)'), T('Propagation (cuttings, layering, grafting)', '繁殖（扦插、压条、嫁接）', 'Pembiakan (keratan, tut, cantuman)'), T('Mechanical stress and response growth', '机械应力与反应生长', 'Tegasan mekanikal dan tumbesaran tindak balas'), T('Mortality/decline spiral; environmental adaptations (e.g., pneumatophores, halophytes)', '死亡／衰退螺旋；环境适应（如呼吸根、盐生植物）', 'Lingkaran kematian/kemerosotan; penyesuaian persekitaran (cth. pneumatofor, halofit)')] },
+  { id: 'id', w: 9, ch: [2, 6], page: 2, name: T('Tree Identification and Selection', '树木识别与选择', 'Pengecaman dan Pemilihan Pokok'),
+    tasks: [T('Explain why correct identification matters for management.', '说明正确识别对管理的重要性。', 'Menerangkan kepentingan pengecaman yang betul untuk pengurusan.'),
+      T('Use classification systems and scientific names correctly.', '正确运用分类系统与学名。', 'Menggunakan sistem pengelasan dan nama saintifik dengan betul.'),
+      T('Use morphological features (twigs, leaves, flowers, fruit, form) to identify trees.', '利用形态特征（枝、叶、花、果、树形）识别树木。', 'Menggunakan ciri morfologi (ranting, daun, bunga, buah, bentuk) untuk mengecam pokok.'),
+      T('Select trees that suit the site and project needs.', '选择适合场地与项目需求的树木。', 'Memilih pokok yang sesuai dengan tapak dan keperluan projek.')],
+    extra: [T('Flower and inflorescence types; fruits and seed pods', '花与花序类型；果实与种荚', 'Jenis bunga dan perbungaan; buah dan lenggai'), T('Tropical and desert tree adaptations', '热带与沙漠树木的适应特征', 'Penyesuaian pokok tropika dan gurun'), T('Benefit-cost ratio and invasiveness in species choice', '选种时的效益成本比与入侵性', 'Nisbah faedah-kos dan sifat invasif dalam pemilihan spesies')] },
+  { id: 'soil', w: 7, ch: [3, 4, 5], page: 3, name: T('Soil Management', '土壤管理', 'Pengurusan Tanah'),
+    tasks: [T('Assess soil physical, chemical and biological properties.', '评估土壤的物理、化学与生物性质。', 'Menilai sifat fizikal, kimia dan biologi tanah.'),
+      T('Explain soil–water relations, assess drainage and manage water.', '说明土壤与水的关系、评估排水并管理水分。', 'Menerangkan hubungan tanah–air, menilai saliran dan mengurus air.'),
+      T('Identify soil volume and nutrition needs and recommend remedies.', '确定土壤体积与营养需求，并提出改良建议。', 'Mengenal pasti keperluan isi padu tanah dan nutrien serta mengesyorkan pemulihan.')],
+    extra: [T('ANSI A300 Part 2 Soil Management and its BMP', 'ANSI A300 第 2 部分土壤管理及其最佳管理实务', 'ANSI A300 Bahagian 2 Pengurusan Tanah dan BMPnya'), T('Water budgets and water harvesting', '水分收支与集水', 'Belanjawan air dan penuaian air'), T('Soil vaults, structural cells, vertical mulching, biochar', '土壤槽、结构单元、垂直覆盖、生物炭', 'Bilik tanah, sel struktur, sungkupan menegak, biochar')] },
+  { id: 'install', w: 9, ch: [7], page: 5, name: T('Installation and Establishment', '种植与定植', 'Penanaman dan Penubuhan'),
+    tasks: [T('Plant and transplant to industry standards and best practices.', '依行业标准与最佳实务种植和移植。', 'Menanam dan memindah mengikut piawaian dan amalan terbaik.'),
+      T('Care for newly planted trees for survival, growth and structure.', '照顾新植树木，确保成活、生长与良好结构。', 'Menjaga pokok baharu ditanam untuk kemandirian, tumbesaran dan struktur.')],
+    extra: [T('Root pruning and shaving root balls to prevent circling roots', '修根与削土球以防盘绕根', 'Mencantas akar dan mencukur bola akar untuk mencegah akar melingkar'), T('Removing all packaging: wire baskets, burlap, twine, crates, containers', '移除所有包装：铁丝笼、麻布、绳、木箱、容器', 'Membuang semua bungkusan: bakul dawai, guni, tali, peti, bekas'), T('Standards beyond the U.S. (BS 8545, BS 3936-1, Canadian Landscape Standard)', '美国以外的标准（BS 8545、BS 3936-1、加拿大景观标准）', 'Piawaian di luar A.S. (BS 8545, BS 3936-1, Piawaian Landskap Kanada)'), T('Engaging local stakeholders in long-term care', '让在地利害关系人参与长期养护', 'Melibatkan pihak berkepentingan tempatan dalam penjagaan jangka panjang')] },
+  { id: 'prune', w: 14, ch: [8], page: 6, name: T('Pruning', '修剪', 'Cantasan'),
+    tasks: [T('Explain why trees are pruned: systems, objectives, cuts, practices.', '说明修剪的原因：修剪体系、目标、切口与做法。', 'Menerangkan sebab mencantas: sistem, objektif, potongan, amalan.'),
+      T('Know common pruning tools and their use.', '认识常用修剪工具及用途。', 'Mengetahui alat cantasan biasa dan penggunaannya.'),
+      T('Prune to protect health and longevity; recognize improper pruning.', '以维护健康与寿命为前提修剪；辨识不当修剪。', 'Mencantas untuk menjaga kesihatan dan jangka hayat; mengenal cantasan yang salah.'),
+      T('Explain practices that harm trees (topping, over-thinning, lion-tailing, flush cuts).', '说明伤树的做法（截顶、过度疏剪、狮尾修剪、平切）。', 'Menerangkan amalan yang merosakkan pokok (memangkas puncak, penjarangan berlebihan, ekor singa, potongan rata).')],
+    extra: [T('Pruning systems: pollarding, espalier, fruit production', '修剪体系：截头更新、树墙、果树修剪', 'Sistem cantasan: polar, espalier, pengeluaran buah'), T('Root pruning and utility pruning', '修根与线路净空修剪', 'Cantasan akar dan cantasan utiliti'), T('Disinfecting tools (e.g., alcohol-based solutions)', '工具消毒（如酒精类消毒液）', 'Menyahjangkit alat (cth. larutan berasaskan alkohol)'), T('ISO 11681-2 chain saws for tree service; BS 3998', 'ISO 11681-2 树艺链锯标准；BS 3998', 'ISO 11681-2 gergaji rantai perkhidmatan pokok; BS 3998')] },
+  { id: 'diag', w: 9, ch: [10, 11], page: 8, name: T('Diagnosis and Treatment', '诊断与处理', 'Diagnosis dan Rawatan'),
+    tasks: [T('Apply diagnostic principles: signs vs. symptoms, biotic vs. abiotic.', '运用诊断原则：病征与病状、生物与非生物。', 'Menggunakan prinsip diagnosis: tanda lwn. simptom, biotik lwn. abiotik.'),
+      T('Explain Plant Health Care and IPM principles.', '说明植物健康管理与 IPM 原则。', 'Menerangkan prinsip PHC dan IPM.'),
+      T('Develop and run a PHC plan that includes IPM.', '制定并执行包含 IPM 的 PHC 计划。', 'Membangun dan melaksanakan pelan PHC yang merangkumi IPM.')],
+    extra: [T('Emerging regional pest and disease trends', '区域性新兴病虫害趋势', 'Trend perosak dan penyakit serantau yang baharu'), T('Record keeping; monitoring resurgence and treatment success', '记录保存；监测再发与处理成效', 'Simpanan rekod; memantau kebangkitan semula dan kejayaan rawatan'), T('Laws on chemical storage, waste and application', '化学品储存、废弃与施用的法规', 'Undang-undang penyimpanan, sisa dan aplikasi bahan kimia')] },
+  { id: 'constr', w: 9, ch: [13], page: 9, name: T('Trees and Construction', '树木与工程建设', 'Pokok dan Pembinaan'),
+    tasks: [T('Develop and carry out tree protection plans.', '制定并执行树木保护计划。', 'Membangun dan melaksanakan pelan perlindungan pokok.'),
+      T('Predict construction impacts on tree health and stability.', '预测施工对树木健康与稳定的影响。', 'Meramal kesan pembinaan terhadap kesihatan dan kestabilan pokok.'),
+      T('Recommend treatments for trees damaged by construction.', '为受施工损害的树木提出处理建议。', 'Mengesyorkan rawatan untuk pokok yang rosak akibat pembinaan.')],
+    extra: [T('Critical Root Zone (CRZ) vs. Tree Protection Zone (TPZ)', '关键根区（CRZ）与树木保护区（TPZ）', 'Zon Akar Kritikal (CRZ) lwn. Zon Perlindungan Pokok (TPZ)'), T('Reading site plans; construction phases', '读懂场地图；施工阶段', 'Membaca pelan tapak; fasa pembinaan'), T('ANSI A300 Part 5 and BS 5837', 'ANSI A300 第 5 部分与 BS 5837', 'ANSI A300 Bahagian 5 dan BS 5837')] },
+  { id: 'risk', w: 11, ch: [12, 9], page: 10, name: T('Tree Risk', '树木风险', 'Risiko Pokok'),
+    tasks: [T('Explain the roles of owner/manager, risk assessor and arborist.', '说明业主／管理者、风险评估员与树艺师的角色。', 'Menerangkan peranan pemilik/pengurus, penilai risiko dan arboris.'),
+      T('List the types of risk trees pose.', '列出树木带来的风险类型。', 'Menyenaraikan jenis risiko daripada pokok.'),
+      T('Perform a limited visual assessment of a tree or a population.', '对单株或树群进行有限目视评估。', 'Menjalankan penilaian visual terhad ke atas pokok atau populasi.')],
+    extra: [T('Levels of assessment: limited visual, basic, advanced', '评估层级：有限目视、基本、进阶', 'Tahap penilaian: visual terhad, asas, lanjutan'), T('Whole-tree vs. part failure; tripping, fruit, visibility, allergens', '整株与局部失效；绊倒、落果、视线、过敏原', 'Kegagalan seluruh pokok lwn. bahagian; tersadung, buah, penglihatan, alergen'), T('Tree-based vs. target-based mitigation; inspection intervals', '以树为本与以目标为本的缓解；巡查间隔', 'Mitigasi berasaskan pokok lwn. sasaran; selang pemeriksaan')] },
+  { id: 'safety', w: 15, ch: [15, 16], page: 11, name: T('Safe Work Practices', '安全作业', 'Amalan Kerja Selamat'),
+    tasks: [T('Follow safety standards, laws and regulations.', '遵守安全标准、法律与法规。', 'Mematuhi piawaian, undang-undang dan peraturan keselamatan.'),
+      T('Build safety protocols for the tree, site and equipment.', '针对树木、场地与设备建立安全程序。', 'Membina protokol keselamatan untuk pokok, tapak dan peralatan.'),
+      T('Work safely near electrical hazards.', '在电气危险附近安全作业。', 'Bekerja dengan selamat berhampiran bahaya elektrik.'),
+      T('Use tools, equipment and PPE correctly.', '正确使用工具、设备与个人防护装备。', 'Menggunakan alat, peralatan dan PPE dengan betul.'),
+      T('Climb, rig and remove trees safely; respond to emergencies.', '安全攀树、吊放与移除树木；应对紧急情况。', 'Memanjat, rigging dan menebang dengan selamat; bertindak semasa kecemasan.')],
+    extra: [T('Minimum approach distances; transmission vs. distribution lines', '最小接近距离；输电线与配电线', 'Jarak dekat minimum; talian penghantaran lwn. pengagihan'), T('Ergonomics and fire safety with gas and electric tools', '人体工学；汽油与电动工具的防火安全', 'Ergonomik dan keselamatan kebakaran dengan alat gas dan elektrik'), T('Emergency action plans; spear cuts, barber chair hazards', '紧急应变计划；穿心切、纵裂（barber chair）危险', 'Pelan tindakan kecemasan; potongan lembing, bahaya “barber chair”')] },
+  { id: 'urban', w: 6, ch: [14], page: 14, name: T('Urban Forestry', '城市林业', 'Perhutanan Bandar'),
+    tasks: [T('Discuss the benefits of urban trees.', '讨论城市树木的效益。', 'Membincangkan faedah pokok bandar.'),
+      T('Explain plant appraisal principles.', '说明植物估价原则。', 'Menerangkan prinsip penilaian tumbuhan.'),
+      T('List ordinances and laws that concern trees.', '列出与树木相关的法规。', 'Menyenaraikan ordinan dan undang-undang berkaitan pokok.'),
+      T('Explain urban forest management plans.', '说明城市森林管理计划。', 'Menerangkan pelan pengurusan hutan bandar.'),
+      T('Inform the public about proper tree care.', '向公众宣导正确的树木养护。', 'Memaklumkan orang awam tentang penjagaan pokok yang betul.')],
+    extra: [T('Benefit-cost ratio and return on investment', '效益成本比与投资回报', 'Nisbah faedah-kos dan pulangan pelaburan'), T('Canopy cover goals; invasive species management', '树冠覆盖目标；入侵种管理', 'Matlamat litupan kanopi; pengurusan spesies invasif'), T('Health benefits of trees', '树木的健康效益', 'Faedah kesihatan pokok')] },
+];
+
+export const domainOf = n => DOMAINS.filter(d => d.ch.includes(n));
